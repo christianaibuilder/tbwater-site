@@ -19,7 +19,11 @@ const argv = process.argv.slice(2);
 const RELATIVE = argv.includes('--relative');
 const outFlag = argv.indexOf('--out');
 const out = outFlag >= 0 && argv[outFlag + 1] ? path.resolve(argv[outFlag + 1]) : path.join(here, 'dist');
-const basePath = RELATIVE ? '' : String(cfg.basePath || '').replace(/\/$/, '');
+// Environment overrides for CI deploys: BASE_PATH (e.g. /grid), SITE_URL, NOINDEX=1 for previews.
+const basePath = RELATIVE ? '' : String(process.env.BASE_PATH ?? cfg.basePath ?? '').replace(/\/$/, '');
+const NOINDEX = process.env.NOINDEX === '1';
+// Until the form is connected to Supabase, every page says so, so nobody waits on a form that goes nowhere.
+const NOT_LIVE = !cfg.supabaseUrl || !cfg.supabaseAnonKey;
 
 function rewriteUrls(html, urlPath) {
   if (RELATIVE) {
@@ -37,7 +41,7 @@ function rewriteUrls(html, urlPath) {
 }
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const site = cfg.siteUrl.replace(/\/$/, '');
+const site = String(process.env.SITE_URL || cfg.siteUrl).replace(/\/$/, '');
 const phoneHref = `tel:${cfg.phoneE164}`;
 const FONTS = 'https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,600;0,700;1,400;1,600&display=swap';
 const pages = []; // for sitemap
@@ -137,7 +141,7 @@ function layout({ title, description, urlPath, body, schema = [], noindex = fals
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
-${noindex ? '<meta name="robots" content="noindex">' : ''}
+${noindex || NOINDEX ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="${esc(cfg.brand)}">
 <meta name="theme-color" content="#14263a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -148,6 +152,7 @@ ${schema.filter(Boolean).map((s) => `<script type="application/ld+json">${JSON.s
 ${gtm}
 </head>
 <body class="${bodyClass}">
+${NOT_LIVE ? `<div class="preview-note"><div class="wrap">Preview. The request form and the phone number are not connected yet.</div></div>` : ''}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top-in">
   <a class="brand" href="/">${esc(cfg.brand)}</a>
@@ -409,8 +414,8 @@ write('/404.html', layout({ title: `Page not found | ${cfg.brand}`, description:
 // sitemap, robots, CNAME
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${site}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /thanks/\nSitemap: ${site}/sitemap.xml\n`);
-if (cfg.domain && !RELATIVE) fs.writeFileSync(path.join(out, 'CNAME'), cfg.domain + '\n');
+fs.writeFileSync(path.join(out, 'robots.txt'), NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /thanks/\nSitemap: ${site}/sitemap.xml\n`);
+if (cfg.domain && !RELATIVE && !process.env.BASE_PATH) fs.writeFileSync(path.join(out, 'CNAME'), cfg.domain + '\n');
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 
 console.log(`Built ${pages.length} indexable pages (+ thanks, 404) into ${path.relative(process.cwd(), out) || '.'}${RELATIVE ? ' [relative URLs]' : basePath ? ` [base ${basePath}]` : ''}`);

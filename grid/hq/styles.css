@@ -1,9 +1,10 @@
 /* Grid HQ: a working back office, scanned more than read. Light and quiet so the state colors carry
    the meaning: red needs you now, amber is waiting on you, blue is moving, green is done, grey is
-   closed. The accent is the same chartplotter blue as the boat site. Layout: fixed left navigation
+   closed. Light only. The accent is the same chartplotter blue as the boat site. Layout: fixed left navigation
    grouped by how a job moves (today, pipeline, network, setup), a top bar with search and New lead,
    and on phones a bottom tab bar. */
 :root {
+  color-scheme: light;
   --bg: #f4f6f8;
   --surface: #ffffff;
   --ink: #122130;
@@ -25,20 +26,6 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --radius: 10px;
   --side-w: 236px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b1218; --surface: #111b24; --ink: #e4ebf1; --muted: #9aabba; --faint: #6f8191; --line: #1f2c38; --soft: #17232e;
-    --accent: #4aa9f0; --accent-ink: #04121f; --accent-soft: #11283b; --route: #f160c0;
-    --ok: #5cc98a; --ok-soft: #10291c; --warn: #f0b45a; --warn-soft: #2d2210; --bad: #ff7d7d; --bad-soft: #351719;
-    --info: #4aa9f0; --info-soft: #11283b; --idle: #9aabba; --idle-soft: #18232d; --scrim: rgba(0, 0, 0, .6); color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0b1218; --surface: #111b24; --ink: #e4ebf1; --muted: #9aabba; --faint: #6f8191; --line: #1f2c38; --soft: #17232e;
-  --accent: #4aa9f0; --accent-ink: #04121f; --accent-soft: #11283b; --route: #f160c0;
-  --ok: #5cc98a; --ok-soft: #10291c; --warn: #f0b45a; --warn-soft: #2d2210; --bad: #ff7d7d; --bad-soft: #351719;
-  --info: #4aa9f0; --info-soft: #11283b; --idle: #9aabba; --idle-soft: #18232d; --scrim: rgba(0, 0, 0, .6); color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -212,8 +199,6 @@ label.inline input { width: auto; accent-color: var(--accent); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
 .btn.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
-:root[data-theme="dark"] .btn.ok { color: #06170d; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.ok { color: #06170d; } }
 .btn.ok:hover { filter: brightness(1.08); background: var(--ok); }
 .btn.danger { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
 .btn.danger:hover { background: var(--bad-soft); }
@@ -254,8 +239,6 @@ td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: t
 .s-assigned, .s-quoted, .s-scheduled, .s-in_progress, .s-sent, .s-processing { background: var(--info-soft); color: var(--info); }
 .s-completed, .s-accepted, .s-active, .s-approved-tech { background: var(--ok-soft); color: var(--ok); }
 .s-paid { background: var(--ok); color: #fff; }
-:root[data-theme="dark"] .s-paid { color: #06170d; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .s-paid { color: #06170d; } }
 .s-dead, .s-declined, .s-expired, .s-void, .s-rejected, .s-locked, .s-paused, .s-withdrawn, .s-draft { background: var(--idle-soft); color: var(--idle); }
 .chip { display: inline-flex; align-items: center; font-size: 12px; background: var(--soft); border-radius: 6px; padding: 2px 8px; margin: 2px 4px 2px 0; }
 .chip .x { margin-left: 6px; cursor: pointer; color: var(--muted); }

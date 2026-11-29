@@ -1,9 +1,10 @@
 /* Chartplotter. The colorway follows Garmin and Simrad day-mode charts: bright yellow land, saturated
    blue shallows fading to white deep water, blue depth contours, the magenta route line, and the black
    bezel and status bar around the screen. Buttons take the plotter-UI blue; magenta stays reserved for
-   the route (the plotted course) and aids to navigation. Night mode follows the plotters' night palette.
+   the route (the plotted course) and aids to navigation. Light only: it always shows the day chart.
    Layout unchanged: left-aligned, one bold element (the generated chart), everything else ruled and quiet. */
 :root {
+  color-scheme: light;
   --water: #fbfdfe;     /* deep water: the page */
   --paper: #ffffff;     /* overlay panels */
   --shoal: #8fd0f2;     /* shallow water, plotter blue */
@@ -32,18 +33,6 @@
   --t-h3: 1.25rem;
   --t-h2: 1.75rem;
   --t-h1: clamp(2.1rem, 4.4vw, 3.15rem);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --water: #060b10; --paper: #0d161e; --shoal: #0f3a57; --land: #3b3414; --ink: #e3ebf1; --muted: #9aabba;
-    --rule: #2f6f99; --hover: #0f1f2c; --accent: #46a8f2; --accent-ink: #04121f; --magenta: #f160c0; --magenta-ink: #1c0513;
-    --focus: #46a8f2; --bezel: #020406; --bezel-ink: #e3ebf1; --bezel-muted: #8c9cab; --foot: #020406; --foot-ink: #e3ebf1; --foot-muted: #8c9cab; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --water: #060b10; --paper: #0d161e; --shoal: #0f3a57; --land: #3b3414; --ink: #e3ebf1; --muted: #9aabba;
-  --rule: #2f6f99; --hover: #0f1f2c; --accent: #46a8f2; --accent-ink: #04121f; --magenta: #f160c0; --magenta-ink: #1c0513;
-  --focus: #46a8f2; --bezel: #020406; --bezel-ink: #e3ebf1; --bezel-muted: #8c9cab; --foot: #020406; --foot-ink: #e3ebf1; --foot-muted: #8c9cab; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -153,8 +142,6 @@ legend { font-size: 0.875rem; font-weight: 600; padding: 0 4px; }
 .form-msg { min-height: 1.2em; font-size: 0.9375rem; font-weight: 600; }
 .form-msg:empty { display: none; }
 .form-msg.bad { color: #b42318; }
-:root[data-theme="dark"] .form-msg.bad { color: #ff8a80; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .form-msg.bad { color: #ff8a80; } }
 .form-msg.ok { color: var(--ink); }
 input.touched:invalid, select.touched:invalid, textarea.touched:invalid { border-color: #b42318; }
 
@@ -284,3 +271,6 @@ input.touched:invalid, select.touched:invalid, textarea.touched:invalid { border
   }
   .sticky-call:hover { color: var(--accent-ink); }
 }
+
+/* shown until the form is connected */
+.preview-note { background: var(--land); color: var(--ink); font-size: 0.875rem; font-weight: 600; padding-block: 7px; border-bottom: 1px solid var(--rule); }

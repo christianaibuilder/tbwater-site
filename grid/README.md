@@ -71,6 +71,13 @@ system. Reset from Settings → "Reset demo data".
 4. Point the boat site's form at the same Supabase project (`sites/boat/site.config.json`).
 5. Publish `hq/` and `sites/boat/dist/` to GitHub Pages on their own domains.
 
+## Publish to GitHub Pages
+
+`.github/workflows/pages.yml` builds the boat site and copies HQ on every push to `main` once this
+folder is its own repository. One-time: Settings, Pages, Source: GitHub Actions. Links:
+`https://<owner>.github.io/<repo>/` for the boat site (no-index until it has a domain) and
+`https://<owner>.github.io/<repo>/hq/` for HQ.
+
 ## Moving out of this repo
 
 ```
@@ -88,3 +95,4 @@ git push <new-remote> grid-only:main
 5. `docs/05-legal-compliance.md` — contractor rules, sales tax, texting, insurance
 6. `docs/06-seo-plan.md` and `docs/07-outreach-playbook.md` — how customers and techs find you
 7. `docs/verticals/` — one plan per vertical, boat first
+8. `docs/08-roadmap.md` — where things stand and the next 12 weeks
