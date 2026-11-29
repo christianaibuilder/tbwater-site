@@ -507,6 +507,27 @@ a { color: var(--brand-deep); }
   color: rgba(255, 255, 255, 0.85);
 }
 
+/* Two columns, "Upfront pricing" under "Check your water here" (Christian, 2026-11-29); one column on phones,
+   where the HTML order already puts it there. */
+@media (max-width: 29.99rem) {
+  .hero-trust { flex-direction: column; }
+}
+@media (min-width: 30rem) {
+  .hero-trust { display: grid; grid-template-columns: repeat(2, max-content); }
+  .hero-trust li:nth-child(1) { grid-area: 1 / 1; }
+  .hero-trust li:nth-child(2) { grid-area: 1 / 2; }
+  .hero-trust li:nth-child(3) { grid-area: 2 / 2; }
+  .hero-trust li:nth-child(4) { grid-area: 2 / 1; }
+}
+
+.hero-trust a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-underline-offset: 3px;
+}
+.hero-trust a:hover { text-decoration-color: currentColor; }
+
 .hero-trust svg {
   width: 1.05rem; height: 1.05rem;
   flex: none;
