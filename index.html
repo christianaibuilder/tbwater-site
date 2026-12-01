@@ -78,8 +78,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261128">
+  <!-- tbw-meta-pixel:begin head -->
+  <!-- Meta pixel, dataset "TB Water website". Event names only: PageView here, Contact and Lead in script.js.
+       autoConfig is off (no button text or page metadata) and init carries no customer data;
+       automatic advanced matching is switched off in Events Manager. Added by meta-pixel/apply_pixel.py,
+       which can also take it out again. -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('set', 'autoConfig', false, '1152007047822037');
+    fbq('init', '1152007047822037');
+    fbq('track', 'PageView');
+  </script>
+  <!-- tbw-meta-pixel:end head -->
 </head>
 <body>
+  <!-- tbw-meta-pixel:begin noscript -->
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1152007047822037&amp;ev=PageView&amp;noscript=1"></noscript>
+  <!-- tbw-meta-pixel:end noscript -->
   <div class="announce" role="note">
     <p>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -1087,7 +1109,7 @@
     </div>
     <div class="footer-bottom">
       <div class="footer-bottom-inner">
-        <p class="copyright">&copy; 2026 TB Water Technologies. All rights reserved. <a href="privacy.html">Privacy</a></p>
+        <p class="copyright">&copy; 2026 TB Water Technologies. All rights reserved. <!-- tbw-meta-pixel:begin footer-link orig=PGEgaHJlZj0icHJpdmFjeS5odG1sIj5Qcml2YWN5PC9hPg== --><a href="privacy.html">Privacy &amp; ad cookies</a><!-- tbw-meta-pixel:end footer-link --></p>
         <p class="psai-credit"><a href="https://prestigiousaisolutions.com" target="_blank" rel="noopener" aria-label="Website designed by Prestigious AI Solutions (opens in a new tab)">Designed by <span class="psai-credit-name"><img src="assets/psai-mark.svg" alt="" width="20" height="15">Prestigious <b>AI</b> Solutions</span></a></p>
         <p class="footer-credit">Water quality data: <a href="https://www.ewg.org/tapwater/" target="_blank" rel="noopener noreferrer">EWG Tap Water Database</a></p>
       </div>
@@ -1095,6 +1117,6 @@
   </footer>
 
   <script src="public/data/water-data.js?v=20261113"></script>
-  <script src="script.js?v=20261124"></script>
+  <script src="script.js?v=20261201"></script>
 </body>
 </html>

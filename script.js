@@ -715,3 +715,53 @@
     });
   }
 })();
+/* tbw-meta-pixel:begin hooks */
+/* Meta pixel events, added by meta-pixel/apply_pixel.py (it can take this block out again).
+   Event names only: "Contact" when a phone number is tapped, "Lead" when the water report or the
+   contact form reaches Formspree. Nothing typed into a form is passed to Meta, and if the pixel is
+   missing or blocked this does nothing. */
+(() => {
+  "use strict";
+  const track = (name) => {
+    try {
+      if (typeof window.fbq === "function") window.fbq("track", name);
+    } catch (err) { /* ad measurement must never break the page */ }
+  };
+
+  /* Contact: one per tap on any tel: link, including the ones the report and the thank-you note add later. */
+  let lastTap = 0;
+  document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a[href^="tel:"]') : null;
+    if (!link) return;
+    const now = Date.now();
+    if (now - lastTap < 1000) return;  // a double tap is still one call
+    lastTap = now;
+    track("Contact");
+  }, true);
+
+  /* Lead: once per form per page view, and only after Formspree answers OK. The demo code, an
+     out-of-area ZIP and a failed send never reach Formspree, so they never count. */
+  let submitting = "";
+  document.addEventListener("submit", (event) => {
+    submitting = (event.target && event.target.id) || "form";
+  }, true);
+  const counted = new Set();
+  const nativeFetch = window.fetch;
+  if (typeof nativeFetch === "function") {
+    window.fetch = function (input, init) {
+      const pending = nativeFetch.apply(window, arguments);
+      try {
+        const url = input && typeof input === "object" && "url" in input ? input.url : String(input);
+        const method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
+        if (method === "POST" && url.indexOf("https://formspree.io/f/") === 0) {
+          const form = submitting || "form";
+          pending.then((res) => {
+            if (res && res.ok && !counted.has(form)) { counted.add(form); track("Lead"); }
+          }, () => {});
+        }
+      } catch (err) { /* measurement only */ }
+      return pending;
+    };
+  }
+})();
+/* tbw-meta-pixel:end hooks */
