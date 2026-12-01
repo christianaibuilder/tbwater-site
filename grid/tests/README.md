@@ -1,16 +1,16 @@
 # Tests
 
-Playwright click-throughs. Both need the local servers running from the repo's `grid/` folder:
+Playwright click-throughs. Both need the local servers running from the repository root:
 
 ```
 # terminal 1: HQ (demo mode) at http://127.0.0.1:8080/hq/
-cd grid && python3 -m http.server 8080 --bind 127.0.0.1
+python3 -m http.server 8080 --bind 127.0.0.1
 
 # terminal 2: boat site at http://127.0.0.1:8081/
-cd grid/sites/boat && node build.mjs && cd dist && python3 -m http.server 8081 --bind 127.0.0.1
+cd sites/boat && node build.mjs && cd dist && python3 -m http.server 8081 --bind 127.0.0.1
 
 # terminal 3
-cd grid/tests && mkdir -p shots && node hq-e2e.js && node site-e2e.js
+cd tests && mkdir -p shots && node hq-e2e.js && node site-e2e.js
 ```
 
 `hq-e2e.js` resets demo data, walks every screen, and runs a full job: lead → call logged → offered

@@ -4,8 +4,11 @@ One back end ("HQ"), many small customer-facing sites ("verticals"). Boat owners
 job on the boat site, you approve it in HQ, a vetted mobile technician takes it, the customer pays
 through a payment link, and the platform keeps a 10% fee before paying the tech.
 
-This folder is the whole platform. It lives in the `tbwater-site` repo for now only because that
-was the repo available; move it to its own repository before deploying (see "Moving out" below).
+Repository: https://github.com/christianaibuilder/Multi-Grid
+
+Live links (GitHub Pages, rebuilt on every push to `main`):
+- Boat site: https://christianaibuilder.github.io/Multi-Grid/
+- HQ: https://christianaibuilder.github.io/Multi-Grid/hq/
 
 ## Why this is code and not Base44
 
@@ -27,7 +30,7 @@ plan is $25 a month if you ever want to stop thinking about it.
 ## What's here
 
 ```
-grid/
+Multi-Grid/
   README.md                     this file
   docs/                         research, plans, playbooks (read 01 first)
   hq/                           the back-end web app (static, no build step)
@@ -51,7 +54,7 @@ grid/
 ## Run HQ in demo mode (no accounts needed)
 
 ```
-cd grid/hq
+cd hq
 python3 -m http.server 8080
 ```
 
@@ -73,18 +76,10 @@ system. Reset from Settings → "Reset demo data".
 
 ## Publish to GitHub Pages
 
-`.github/workflows/pages.yml` builds the boat site and copies HQ on every push to `main` once this
-folder is its own repository. One-time: Settings, Pages, Source: GitHub Actions. Links:
+`.github/workflows/pages.yml` builds the boat site and copies HQ on every push to `main`. Pages is
+set to deploy from GitHub Actions. Links:
 `https://<owner>.github.io/<repo>/` for the boat site (no-index until it has a domain) and
 `https://<owner>.github.io/<repo>/hq/` for HQ.
-
-## Moving out of this repo
-
-```
-git subtree split -P grid -b grid-only
-# create an empty repo on GitHub, then:
-git push <new-remote> grid-only:main
-```
 
 ## Reading order
 

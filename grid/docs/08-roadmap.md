@@ -20,12 +20,10 @@ and apps all wait until boat jobs are being paid.
 
 ## This week
 
-1. **Create the repo** (two minutes, your step). github.com/new, name `grid`, Public, no README.
-   Public is required for free GitHub Pages. Nothing secret is in the code. I push everything with
-   its history and add the deploy. Then you flip one setting: Settings, Pages, Source: GitHub Actions.
-   You get two real links:
-   - `christianaibuilder.github.io/grid/` the boat site (hidden from Google until it has its own domain)
-   - `christianaibuilder.github.io/grid/hq/` HQ, installable on your phone like an app
+1. **Repo and links: done.** The platform lives at github.com/christianaibuilder/Multi-Grid and
+   publishes itself on every change:
+   - https://christianaibuilder.github.io/Multi-Grid/ the boat site (hidden from Google until it has its own domain)
+   - https://christianaibuilder.github.io/Multi-Grid/hq/ HQ, installable on your phone like an app
 2. **Monday: Ricky** (below).
 3. **Pick the name and buy the domain.** "Tampa Bay Boat Mechanics" is a placeholder. Check that
    the `.com` is free and that no Florida business on Sunbiz already uses the name. About $12 a year.
