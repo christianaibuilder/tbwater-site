@@ -2,6 +2,115 @@
    Mobile menu, sticky header state, scroll reveal,
    hero video controls, mailto form composer. */
 
+/* ---------- Form screen (2026-12-02, Christian) ----------
+   Sales pitches, scams, bots and fake details never reach Formspree: they used up the 50 free
+   submissions a month and wasted Dave's time (a lead-finder ad, a cleaning company, a "contractor"
+   asking for brochures and PDFs, "jane Doe" with a keyboard-mash email). Everything runs in the
+   visitor's browser and nothing is stored. A real person who trips a rule is told why and given the
+   phone number, so nobody genuine is lost silently.
+   To teach it a new pattern: add the phrase (lower case) to STRONG or MEDIUM, then run
+   website/scripts/test-form-screen.js, which replays every past spam and every real message. */
+window.TBW_SCREEN = (() => {
+  "use strict";
+  const LOADED = Date.now();
+  // 6 points refuses a message. A phrase here is 4 points, so it needs one more sign to refuse.
+  const STRONG = [
+    "free trial", "try it free", "plans start", "/month", "/mo ", "commercial cleaning", "janitorial",
+    "seo ", "seo,", "seo.", "search engine optim", "google ranking", "first page of google", "top of google", "lead generation",
+    "backlink", "guest post", "virtual assistant", "business loan", "merchant services", "credit card processing",
+    "crypto", "bitcoin", "unsubscribe", "reply stop", "businesses in your area", "appointment setting",
+    "company profile", "product catalogue", "product catalog", "brochure", "quotation", "tender", "procurement",
+    "vendor registration", "supplier registration", "project specifications", "apartment complex", "multi-building",
+    "multi-family project", "monitor up to", "screenshot proof", "start here:"
+  ];
+  // Common in pitches, rare from homeowners (2 points each).
+  const MEDIUM = [
+    "your website", "our system", "our services", "our team", "our company", "our agency", "we offer", "we provide",
+    "we specialize", "currently offering", "grow your business", "boost your", "more customers", "new customers",
+    "marketing", "social media", "web design", "website design", "partnership", "collaborat", "sponsor",
+    "i came across", "i noticed your", "your business", "your company", "your facility", "pdf", "whatsapp",
+    "telegram", "no obligation", "limited time", "special offer", "opportunit", "per month"
+  ];
+  const PITCH_RE = [/\bthis is \w+ (from|with) /, /\bmy name is \w+( \w+)? (from|with) /, /\$\s?\d+\s?(\/|per )\s?(mo|month)/];
+  const WATER = /water|soften|soft\b|hard|filter|osmosis|\bro\b|\bwell\b|chlor|smell|taste|iron|sulfur|spot|scale|salt|tank|install|system|leak|drink|faucet|sink|fridge|pressure|price|cost|service|repair|house|home|bill|appointment/;
+  const DISPOSABLE = /@(guerrillamail\.|sharklasers\.|grr\.la|mailinator\.|yopmail\.|10minutemail\.|temp-?mail\.|tempmail|trashmail\.|getnada\.|dispostable\.|maildrop\.cc|throwawaymail\.|fakeinbox\.|mailnesia\.|spam4\.me|mohmal\.|emailondeck\.|minuteinbox\.)/i;
+  const FAKE_NAMES = new Set(["john doe", "jane doe", "john smith", "jane smith", "test test", "test", "asdf", "asdf asdf",
+    "qwerty", "first last", "firstname lastname", "your name", "name name", "abc", "abc abc", "xyz", "none", "n/a", "na na",
+    "no name", "anonymous", "fake", "fake name", "aaa", "aa aa", "a a", "x x", "first name last name"]);
+  const FL = new Set(["239", "305", "321", "324", "352", "386", "407", "448", "561", "645", "656", "689", "727", "728", "754",
+    "772", "786", "813", "850", "863", "904", "941", "954"]);
+
+  const lower = (s) => String(s || "").toLowerCase();
+  const gibberish = (w) => {
+    const s = lower(w).replace(/[^a-z]/g, "");
+    return s.length >= 4 && (!/[aeiouy]/.test(s) || /[bcdfghjklmnpqrstvwxz]{6,}/.test(s));
+  };
+
+  // Returns "" when the name looks real, else the reason.
+  const nameProblem = (first, last) => {
+    const f = lower(first).trim(), l = lower(last).trim(), full = `${f} ${l}`.trim();
+    if (!full) return "";
+    if (FAKE_NAMES.has(full) || FAKE_NAMES.has(f) || (f && f === l && f.length > 1)) return "placeholder name";
+    if (/\d|https?:|www\.|@/.test(full) || full.length > 60) return "not a name";
+    if ([f, l].some((p) => p && gibberish(p))) return "keyboard mash";
+    return "";
+  };
+
+  // Returns "" for a believable US phone (or an empty one), else the reason.
+  const phoneProblem = (phone) => {
+    let d = String(phone || "").replace(/\D/g, "");
+    if (!d) return "";
+    if (d.length === 11 && d[0] === "1") d = d.slice(1);
+    if (d.length !== 10) return "not 10 digits";
+    const area = d.slice(0, 3), exch = d.slice(3, 6), line = d.slice(6);
+    if (/^[01]/.test(area) || /^[01]/.test(exch) || area === "555") return "not a real number";
+    if (/^(\d)\1{9}$/.test(d) || d === "1234567890" || d === "0123456789" || d === "9876543210") return "not a real number";
+    if (exch === "555" && /^01/.test(line)) return "a TV-show number";
+    return "";
+  };
+
+  const emailProblem = (email) => {
+    const e = lower(email).trim();
+    if (!e) return "";
+    if (DISPOSABLE.test(e)) return "throwaway inbox";
+    const local = e.split("@")[0] || "";
+    if (gibberish(local.replace(/\d/g, "")) && !/[._-]/.test(local)) return "keyboard mash";
+    return "";
+  };
+
+  /* check({form: "contact"|"water", first, last, email, phone, message, honeypot})
+     -> {verdict: "ok" | "bot" | "fake" | "pitch", field, reason, score, hits} */
+  const check = (x) => {
+    const out = { verdict: "ok", field: "", reason: "", score: 0, hits: [] };
+    if (String(x.honeypot || "").trim()) return { ...out, verdict: "bot", reason: "hidden field filled" };
+    if (Date.now() - LOADED < 3000) return { ...out, verdict: "bot", reason: "sent within 3 seconds of the page opening" };
+    const n = nameProblem(x.first, x.last);
+    if (n) return { ...out, verdict: "fake", field: "name", reason: n };
+    const p = phoneProblem(x.phone);
+    if (p) return { ...out, verdict: "fake", field: "phone", reason: p };
+    const m = emailProblem(x.email);
+    if (m) return { ...out, verdict: "fake", field: "email", reason: m };
+    if (x.form !== "contact") return out;
+
+    const msg = lower(x.message).replace(/\s+/g, " ");
+    const add = (pts, why) => { out.score += pts; out.hits.push(why); };
+    STRONG.forEach((s) => { if (msg.includes(s)) add(4, s.trim()); });
+    MEDIUM.forEach((s) => { if (msg.includes(s)) add(2, s); });
+    PITCH_RE.forEach((r) => { if (r.test(msg)) add(2, String(r)); });
+    const links = msg.match(/https?:\/\/\S+|www\.\S+|\b[a-z0-9-]+\.(com|net|org|io|co|ai|app|biz|info|xyz|site|online)\/\S*/g) || [];
+    if (links.some((u) => !/tbwater\.com/.test(u))) add(4, "a link");
+    if (msg.length > 80 && !WATER.test(msg)) add(2, "nothing about water");
+    if (/^(admin|info|sales|marketing|seo|support|contact|office|team)\d{3,}@/.test(lower(x.email).trim())) add(3, "numbered company inbox");
+    let d = String(x.phone || "").replace(/\D/g, "");
+    if (d.length === 11) d = d.slice(1);
+    if (d.length === 10 && !FL.has(d.slice(0, 3))) add(1, "out-of-state phone");
+    if (out.score >= 6) { out.verdict = "pitch"; out.reason = out.hits.join(", "); }
+    return out;
+  };
+
+  return { check, nameProblem, phoneProblem, emailProblem };
+})();
+
 (() => {
   "use strict";
 
@@ -476,13 +585,23 @@
       const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       const emailOk = demo || !email || isEmail;
 
+      // Fake details are turned back at the field (2026-12-02): a "jane Doe" with a keyboard-mash email is not a lead
+      // Dave can call, and each one used up a Formspree submission.
+      const scr = window.TBW_SCREEN;
+      const fakeName = !demo && scr && first && last ? scr.nameProblem(first, last) : "";
+      const fakePhone = !demo && scr && phoneOk ? scr.phoneProblem(phone) : "";
+      const fakeEmail = !demo && scr && isEmail ? scr.emailProblem(email) : "";
+
       // One message under each field that needs fixing.
       const problems = [
-        ["#check-first", "#first-error", !demo && !first, "Add your first name."],
+        ["#check-first", "#first-error", !demo && (!first || !!fakeName),
+          first ? "Please use your real name. Dave calls every report himself." : "Add your first name."],
         ["#check-last", "#last-error", !demo && !last, "Add your last name."],
-        ["#check-phone", "#phone-error", !phoneOk,
-          phone ? "That phone number looks incomplete. Use all 10 digits." : "Add your phone number."],
-        ["#check-email", "#email-error", !emailOk, "That doesn't look like an email. Fix it or leave it blank."],
+        ["#check-phone", "#phone-error", !phoneOk || !!fakePhone,
+          fakePhone ? "That doesn't look like a real phone number. Dave needs one he can call or text."
+            : phone ? "That phone number looks incomplete. Use all 10 digits." : "Add your phone number."],
+        ["#check-email", "#email-error", !emailOk || !!fakeEmail,
+          fakeEmail ? "Use an email you check, or leave it blank." : "That doesn't look like an email. Fix it or leave it blank."],
         ["#zip-code", "#zip-error", !/^\d{5}$/.test(zip), zip ? "ZIP codes are 5 digits." : "Add your 5-digit ZIP code."],
         ["#check-consent", "#consent-error", !demo && !waterForm.querySelector("#check-consent")?.checked, "Tick the box to see your report."],
       ];
@@ -507,7 +626,11 @@
       // Nothing is sent for a ZIP outside Dave's area: he can't serve it.
       const consentBox = waterForm.querySelector("#check-consent");
       const consentOK = !!(consentBox && consentBox.checked);
-      const endpoint = demo || outcome === "outside" ? null : waterForm.dataset.leadEndpoint;
+      // A bot (hidden field filled, or sent within 3 s of the page opening) still sees the report, but nothing is sent.
+      const bot = !demo && scr && scr.check({
+        form: "water", honeypot: (waterForm.querySelector('[name="_gotcha"]') || {}).value
+      }).verdict === "bot";
+      const endpoint = demo || bot || outcome === "outside" ? null : waterForm.dataset.leadEndpoint;
       if (endpoint) {
         const topConcerns = utility
           ? [...utility.exceed].sort((a, b) => timesNum(b.times) - timesNum(a.times))
@@ -673,6 +796,37 @@
       }
       reachError.hidden = true;
 
+      // Screen before anything is sent (2026-12-02): bots get a normal-looking thank-you and nothing is sent; fake
+      // details are pointed at the field; a sales pitch is refused with the phone number in case we got it wrong.
+      const note0 = contactForm.querySelector(".form-note");
+      const scr = window.TBW_SCREEN ? window.TBW_SCREEN.check({
+        form: "contact", first, last, email, phone, message: val("Message"),
+        honeypot: (contactForm.querySelector('[name="_gotcha"]') || {}).value
+      }) : { verdict: "ok" };
+      const thanks = (how) =>
+        `<div class="contact-sent" role="status">` +
+        `<span class="contact-sent-mark" aria-hidden="true">&#10003;</span>` +
+        `<h3>Sent &mdash; thanks, ${first.replace(/[<>&"]/g, "")}.</h3>` +
+        `<p>Dave will get back to you ${how}. Need him sooner? Call <a href="tel:+17275858686">(727) 585-8686</a>.</p>` +
+        `</div>`;
+      if (scr.verdict === "bot") { contactForm.innerHTML = thanks("soon"); return; }
+      if (scr.verdict === "fake") {
+        const where = { name: "#first-name", phone: "#phone", email: "#email" }[scr.field] || "#first-name";
+        reachError.textContent = scr.field === "name" ? "Please use your real name so Dave knows who he's calling."
+          : scr.field === "phone" ? "That doesn't look like a real phone number. Fix it, or use an email instead."
+          : "Use an email you check, or a phone number instead.";
+        reachError.hidden = false;
+        contactForm.querySelector(where).focus();
+        return;
+      }
+      if (scr.verdict === "pitch") {
+        if (note0) note0.innerHTML = "This wasn&rsquo;t sent: it reads like a sales offer, and this form is only for " +
+          "homeowners with water questions. If we got that wrong, call or text Dave at " +
+          '<a href="tel:+17275858686">(727) 585-8686</a>.';
+        note0 && note0.classList.add("is-refused");
+        return;
+      }
+
       const consentBox = contactForm.querySelector("#contact-consent");
       const who = `${first} ${last}`.trim();
       const lead = {
@@ -701,12 +855,7 @@
         });
         if (!res.ok) throw new Error(`Formspree ${res.status}`);
         const how = email && phone ? "by email or phone" : email ? "by email" : "by phone";
-        contactForm.innerHTML =
-          `<div class="contact-sent" role="status">` +
-          `<span class="contact-sent-mark" aria-hidden="true">&#10003;</span>` +
-          `<h3>Sent &mdash; thanks, ${first.replace(/[<>&"]/g, "")}.</h3>` +
-          `<p>Dave will get back to you ${how}. Need him sooner? Call <a href="tel:+17275858686">(727) 585-8686</a>.</p>` +
-          `</div>`;
+        contactForm.innerHTML = thanks(how);
       } catch (err) {
         button.disabled = false;
         button.textContent = label;

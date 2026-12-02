@@ -3134,3 +3134,7 @@ textarea:focus-visible {
 
 /* Water check: phone required, email optional (2026-11-24, Christian) */
 .label-optional { font-weight: 500; opacity: 0.7; }
+
+/* Form screen (2026-12-02): a hidden field only bots fill in; people never see it. */
+.hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.form-note.is-refused { color: #9a3412; font-weight: 600; }
