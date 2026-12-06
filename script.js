@@ -576,7 +576,10 @@ window.TBW_SCREEN = (() => {
       // Demo code: Christian and Dave type "tbwater" in the email (or phone) to
       // show someone the tool. Report only - no name needed, nothing is sent,
       // so demos don't use up the monthly Formspree submissions.
-      const demo = [phone, email].some((v) => v.toLowerCase() === "tbwater");
+      // Since 2026-12-05 it works in any box and forgives "TB Water" / "tbwater.com", and on an iPhone, whose phone
+      // box is a number pad, the same word typed by its letters (T-B-W-A-T-E-R = 8292837) counts too.
+      const isCode = (v) => { const t = v.toLowerCase().replace(/[\s.]/g, "").replace(/com$/, ""); return t === "tbwater" || v.replace(/\D/g, "") === "8292837" && !/[a-z]/i.test(v); };
+      const demo = [first, last, phone, email].some(isCode);
 
       // Phone required, email optional (2026-11-24, Christian): every water lead
       // is one Dave can call; an email only adds the emailed copy of the report.
