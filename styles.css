@@ -2750,7 +2750,17 @@ textarea:focus-visible {
     display: none;
   }
 
-  .nav-menu.is-open { display: flex; }
+  .nav-menu.is-open {
+    display: flex;
+    max-height: calc(100dvh - var(--mtop, 4.5rem));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* body keeps overflow-x: hidden normally; once html is hidden that would make body its own scroller and the
+     sticky bar would scroll away, so body switches to clip (no scroller) while the menu is open. */
+  html.menu-open { overflow: hidden; }
+  html.menu-open body { overflow-x: clip; }
 
   .nav-links {
     flex-direction: column;

@@ -121,21 +121,32 @@ window.TBW_SCREEN = (() => {
   const layout = ["a", "b", "c"].includes(layoutParam) ? layoutParam : "a";
   document.body.classList.add(`layout-${layout}`);
 
-  /* ---------- Mobile menu ---------- */
+  /* ---------- Mobile menu ----------
+     2026-12-25 (Christian: "the menus are always needed, for easy mobile use"): while open the page stays
+     still (html.menu-open, overflow on html only, or the sticky bar scrolls away), the menu scrolls itself if
+     it is taller than the screen, and a link, the X, Esc or widening past 1100 px closes it. */
   const menuToggle = document.querySelector(".menu-toggle");
   const siteMenu = document.querySelector("#site-menu");
 
   if (menuToggle && siteMenu) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = siteMenu.classList.toggle("is-open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
+    const root = document.documentElement;
+    const bar = menuToggle.closest(".site-header") || document.querySelector(".site-header");
+    const menuIsOpen = () => siteMenu.classList.contains("is-open");
+    const setMenu = (open, refocus) => {
+      if (open && bar) siteMenu.style.setProperty("--mtop", Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) + "px");
+      siteMenu.classList.toggle("is-open", open);
+      root.classList.toggle("menu-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      if (!open && refocus) menuToggle.focus({ preventScroll: true });
+    };
 
-    siteMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        siteMenu.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
+    menuToggle.addEventListener("click", () => setMenu(!menuIsOpen()));
+    siteMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menuIsOpen()) setMenu(false, true);
+    });
+    matchMedia("(min-width: 1101px)").addEventListener("change", (e) => {
+      if (e.matches && menuIsOpen()) setMenu(false);
     });
   }
 
