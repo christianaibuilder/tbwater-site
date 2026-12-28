@@ -533,6 +533,9 @@ window.TBW_SCREEN = (() => {
       const u = waterData.utilities[key];
       const ewgUrl = `https://www.ewg.org/tapwater/system.php?pws=${u.pws}`;
       const exceed = [...u.exceed].sort((a, b) => timesNum(b.times) - timesNum(a.times));
+      // Each utility states its own test years and its own EPA status (2026-12-28): not every one is in compliance.
+      const src = waterData.source, newSet = u.set === 2026;
+      const status = u.violation ? src.violation2026 : newSet ? src.compliance2026 : src.compliance;
 
       waterReport.innerHTML = `
         <div class="wr-head">
@@ -540,10 +543,10 @@ window.TBW_SCREEN = (() => {
           <span class="wr-pop">Serves about ${esc(u.pop)} people &middot; ZIP ${esc(zip)}</span>
         </div>
         <p class="wr-well"><b>On a private well?</b> This report is for city water. Call Dave and tell him what your well water is doing: a smell, stains or scale.</p>
-        <p class="wr-overview">${esc(waterData.source.compliance)}</p>
+        <p class="wr-overview">${esc(status)}</p>
         <div class="wr-summary">
           <strong>${u.exceed.length}</strong>
-          <span>contaminants detected above EWG health guidelines in this utility's water &mdash; all while staying legally compliant.</span>
+          <span>contaminants detected above EWG health guidelines in this utility's water${u.violation ? "." : " &mdash; all while staying legally compliant."}</span>
         </div>
         <div class="wr-tabs" role="tablist" aria-label="Contaminant lists">
           <button class="wr-tab is-active" type="button" data-wr-tab="exceed" role="tab" aria-selected="true">Exceed guidelines (${u.exceed.length})</button>
@@ -564,7 +567,7 @@ window.TBW_SCREEN = (() => {
             <a class="button button-outline" href="tel:+17275858686">Call (727) 585-8686</a>
           </div>
         </div>
-        <p class="wr-foot">Source: <a href="${ewgUrl}" target="_blank" rel="noopener noreferrer">EWG Tap Water Database &mdash; ${esc(u.name)}</a>. ${esc(waterData.source.period)}</p>`;
+        <p class="wr-foot">Source: <a href="${ewgUrl}" target="_blank" rel="noopener noreferrer">EWG Tap Water Database &mdash; ${esc(u.name)}</a>. ${esc(newSet ? src.period2026 : src.period)}</p>`;
 
       waterReport.hidden = false;
       waterReport.querySelectorAll(".wr-tab").forEach((tab) => {
@@ -595,7 +598,7 @@ window.TBW_SCREEN = (() => {
       }),
       outside: (zip) => ({
         title: `ZIP ${esc(zip)} is outside our service area.`,
-        text: "Sorry, we can't do a water report for this area. TB Water serves Pinellas, Pasco, Hillsborough and Hernando counties, plus Manatee, Sarasota, Polk, Orlando and Kissimmee. Typed the wrong ZIP? Fix it above and check again.",
+        text: "Sorry, we can't do a water report for this area. TB Water serves Pinellas, Pasco, Hillsborough and Hernando counties, plus Manatee, Sarasota, Charlotte, Hardee, Polk, Orlando and Kissimmee. Typed the wrong ZIP? Fix it above and check again.",
         actions: "",
       }),
     };

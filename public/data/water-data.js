@@ -1,13 +1,17 @@
 /* TB Water — Tampa Bay tap water quality data
    Source: EWG Tap Water Database (ewg.org/tapwater), utility testing data
    2021–2023 as published by EWG. Scraped from EWG report pages 2026-07-23;
+   utilities marked `set: 2026` come from EWG's 2026 data set (testing 2023–2025), read 2026-12-28;
    each utility links to its live EWG report for the authoritative version.
    DO NOT edit numbers by hand — refresh from EWG instead. */
 window.TB_WATER_DATA = {
   source: {
     label: "EWG Tap Water Database",
-    period: "Utility water testing data from 2021–2023 — the latest published in EWG's Tap Water Database, compiled from Florida DEP and U.S. EPA records.",
-    compliance: "For the latest quarter assessed by the U.S. EPA (April 2024 – June 2024), tap water provided by this utility was in compliance with federal health-based drinking water standards. Legal doesn’t always mean ideal — the levels below are compared against EWG’s stricter health guidelines."
+    period: "Utility water testing data from 2021–2023, as published in EWG's Tap Water Database, compiled from Florida DEP and U.S. EPA records.",
+    compliance: "For the quarter assessed by the U.S. EPA (April 2024 – June 2024), tap water provided by this utility was in compliance with federal health-based drinking water standards. Legal doesn’t always mean ideal — the levels below are compared against EWG’s stricter health guidelines.",
+    period2026: "Utility water testing data from 2023–2025, as published in EWG's Tap Water Database (2026 data set), compiled from Florida DEP and U.S. EPA records.",
+    compliance2026: "For the latest quarter assessed by the U.S. EPA (January 2026 – March 2026), tap water provided by this utility was in compliance with federal health-based drinking water standards. Legal doesn’t always mean ideal — the levels below are compared against EWG’s stricter health guidelines.",
+    violation2026: "EWG lists this utility in serious violation of federal health-based drinking water standards for the latest quarter assessed by the U.S. EPA (January 2026 – March 2026). The levels below are compared against EWG’s stricter health guidelines."
   },
   utilities: {
     pinellas: {
@@ -692,6 +696,613 @@ window.TB_WATER_DATA = {
         { name: "Mercury (inorganic)", level: "0.125 ppb", legal: "2 ppb", guideline: "1.2 ppb" },
         { name: "Uranium", level: "0.36 pCi/L", legal: "20 pCi/L", guideline: "0.43 pCi/L" }
       ]
+    },
+    /* Added 2026-12-28 from EWG's 2026 data set (testing 2023–2025), by docs/ewg-data/add_utilities.py */
+    auburndale: {
+      name: "City of Auburndale", pws: "FL6530090", pop: "35,239", set: 2026,
+      exceed: [
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "16.1 ppb", legal: "60 ppb", times: "161", guideline: "0.1 ppb" },
+        { name: "Haloacetic acids (HAA9)", effect: "Cancer", level: "24.0 ppb", legal: null, times: "399", guideline: "0.06 ppb" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.94 pCi/L", legal: "5 pCi/L", times: "19", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "30.1 ppb", legal: "80 ppb", times: "201", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Aluminum", level: "28.7 ppb", legal: null, guideline: "600 ppb" },
+        { name: "Barium", level: "11.7 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Chlorate", level: "393.6 ppb", legal: null, guideline: "210 ppb" },
+        { name: "Chromium (hexavalent)", level: "0.0109 ppb", legal: null, guideline: "0.02 ppb" },
+        { name: "Fluoride", level: "0.212 ppm", legal: "4 ppm", guideline: null },
+        { name: "Manganese", level: "1.08 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrate", level: "0.00458 ppm", legal: "10 ppm", guideline: "0.14 ppm" },
+        { name: "Strontium", level: "0.0840 ppb", legal: null, guideline: "1,500 ppb" },
+        { name: "Vanadium", level: "0.152 ppb", legal: null, guideline: "21 ppb" }
+      ]
+    },
+    bartow: {
+      name: "City of Bartow", pws: "FL6530315", pop: "21,501", set: 2026,
+      exceed: [
+        { name: "Chromium (hexavalent)", effect: "Cancer", level: "0.266 ppb", legal: null, times: "13", guideline: "0.02 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "23.4 ppb", legal: "60 ppb", times: "234", guideline: "0.1 ppb" },
+        { name: "Haloacetic acids (HAA9)", effect: "Cancer", level: "36.3 ppb", legal: null, times: "605", guideline: "0.06 ppb" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.37 pCi/L", legal: "5 pCi/L", times: "7.3", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "58.9 ppb", legal: "80 ppb", times: "393", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Barium", level: "7.20 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Fluoride", level: "0.580 ppm", legal: "4 ppm", guideline: null },
+        { name: "Manganese", level: "0.825 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrate", level: "0.0142 ppm", legal: "10 ppm", guideline: "0.14 ppm" },
+        { name: "Nitrite", level: "0.00450 ppm", legal: "1 ppm", guideline: null },
+        { name: "PFBA (forever chemical)", level: "1.45 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "Strontium", level: "0.271 ppb", legal: null, guideline: "1,500 ppb" },
+        { name: "Vanadium", level: "3.15 ppb", legal: null, guideline: "21 ppb" }
+      ]
+    },
+    hainescity: {
+      name: "Haines City", pws: "FL6532232", pop: "30,545", set: 2026,
+      exceed: [
+        { name: "Chlorate", effect: "Harm to the thyroid", level: "638.4 ppb", legal: null, times: "3", guideline: "210 ppb" },
+        { name: "Chromium (hexavalent)", effect: "Cancer", level: "0.0514 ppb", legal: null, times: "2.6", guideline: "0.02 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "25.3 ppb", legal: "60 ppb", times: "253", guideline: "0.1 ppb" },
+        { name: "Haloacetic acids (HAA9)", effect: "Cancer", level: "37.1 ppb", legal: null, times: "619", guideline: "0.06 ppb" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.64 pCi/L", legal: "5 pCi/L", times: "13", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "52.9 ppb", legal: "80 ppb", times: "353", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Barium", level: "16.5 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Fluoride", level: "0.280 ppm", legal: "4 ppm", guideline: null },
+        { name: "Manganese", level: "6.87 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Strontium", level: "0.104 ppb", legal: null, guideline: "1,500 ppb" },
+        { name: "Vanadium", level: "0.506 ppb", legal: null, guideline: "21 ppb" }
+      ]
+    },
+    lakewales: {
+      name: "City of Lake Wales", pws: "FL6532234", pop: "18,722", set: 2026,
+      exceed: [
+        { name: "Arsenic", effect: "Cancer", level: "0.125 ppb", legal: "10 ppb", times: "31", guideline: "0.004 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "23.2 ppb", legal: "60 ppb", times: "232", guideline: "0.1 ppb" },
+        { name: "Haloacetic acids (HAA9)", effect: "Cancer", level: "19.8 ppb", legal: null, times: "330", guideline: "0.06 ppb" },
+        { name: "PFHxS (a “forever chemical”)", effect: null, level: "1.15 ppt", legal: "10 ppt", times: "1,150", guideline: "0.001 ppt" },
+        { name: "PFOS (a “forever chemical”)", effect: null, level: "6.15 ppt", legal: "4 ppt (proposed)", times: "21", guideline: "0.3 ppt" },
+        { name: "PFOA (a “forever chemical”)", effect: "Cancer", level: "2.02 ppt", legal: "4 ppt (proposed)", times: "22", guideline: "0.09 ppt" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "1.04 pCi/L", legal: "5 pCi/L", times: "21", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "47.9 ppb", legal: "80 ppb", times: "319", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "1,4-Dioxane", level: "0.0850 ppb", legal: null, guideline: "0.35 ppb" },
+        { name: "Barium", level: "22.8 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Chlorate", level: "300.0 ppb", legal: null, guideline: "210 ppb" },
+        { name: "Chromium (hexavalent)", level: "0.00500 ppb", legal: null, guideline: "0.02 ppb" },
+        { name: "Fluoride", level: "0.110 ppm", legal: "4 ppm", guideline: null },
+        { name: "Hexachlorocyclopentadiene", level: "0.0151 ppb", legal: "50 ppb", guideline: "2 ppb" },
+        { name: "Manganese", level: "4.17 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrate", level: "0.274 ppm", legal: "10 ppm", guideline: "0.14 ppm" },
+        { name: "PFBS (forever chemical)", level: "1.72 ppt", legal: null, guideline: "2,000 ppt" },
+        { name: "PFPeA (forever chemical)", level: "0.983 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "Strontium", level: "0.355 ppb", legal: null, guideline: "1,500 ppb" },
+        { name: "Toluene", level: "0.0620 ppb", legal: "1,000 ppb", guideline: "150 ppb" },
+        { name: "Uranium", level: "0.62 pCi/L", legal: "20 pCi/L", guideline: "0.43 pCi/L" },
+        { name: "Vanadium", level: "0.483 ppb", legal: null, guideline: "21 ppb" }
+      ]
+    },
+    dundee: {
+      name: "Town of Dundee", pws: "FL6530485", pop: "3,824", set: 2026, violation: true,
+      exceed: [
+        { name: "Arsenic", effect: "Cancer", level: "0.800 ppb", legal: "10 ppb", times: "200", guideline: "0.004 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "34.0 ppb", legal: "60 ppb", times: "340", guideline: "0.1 ppb" },
+        { name: "Nitrate", effect: "Cancer", level: "0.611 ppm", legal: "10 ppm", times: "4.4", guideline: "0.14 ppm" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.77 pCi/L", legal: "5 pCi/L", times: "15", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "67.9 ppb", legal: "80 ppb", times: "452", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "1,2-Dibromo-3-chloropropane (DBCP)", level: "0.00181 ppb", legal: null, guideline: "0.0017 ppb" },
+        { name: "Aluminum", level: "17.3 ppb", legal: null, guideline: "600 ppb" },
+        { name: "Barium", level: "23.5 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Benzo[a]pyrene", level: "0.00211 ppb", legal: "0.2 ppb", guideline: "0.007 ppb" },
+        { name: "Chromium (total)", level: "2.50 ppb", legal: "100 ppb", guideline: null },
+        { name: "Dalapon", level: "0.177 ppb", legal: "200 ppb", guideline: null },
+        { name: "Di(2-ethylhexyl) phthalate", level: "0.145 ppb", legal: "6 ppb", guideline: "3 ppb" },
+        { name: "Ethylene dibromide", level: "0.00717 ppb", legal: "0.05 ppb", guideline: "0.01 ppb" },
+        { name: "Fluoride", level: "0.238 ppm", legal: "4 ppm", guideline: null },
+        { name: "Hexachlorocyclopentadiene", level: "0.00633 ppb", legal: "50 ppb", guideline: "2 ppb" },
+        { name: "Manganese", level: "1.75 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrite", level: "0.001000 ppm", legal: "1 ppm", guideline: null }
+      ]
+    },
+    polksw: {
+      name: "Polk County Utilities (Southwest)", pws: "FL6530852", pop: "39,209", set: 2026,
+      exceed: [
+        { name: "Arsenic", effect: "Cancer", level: "0.650 ppb", legal: "10 ppb", times: "163", guideline: "0.004 ppb" },
+        { name: "Chlorate", effect: "Harm to the thyroid", level: "863.7 ppb", legal: null, times: "4.1", guideline: "210 ppb" },
+        { name: "Chromium (hexavalent)", effect: "Cancer", level: "0.0609 ppb", legal: null, times: "3", guideline: "0.02 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "12.5 ppb", legal: "60 ppb", times: "125", guideline: "0.1 ppb" },
+        { name: "Haloacetic acids (HAA9)", effect: "Cancer", level: "25.7 ppb", legal: null, times: "428", guideline: "0.06 ppb" },
+        { name: "Nitrate", effect: "Cancer", level: "1.52 ppm", legal: "10 ppm", times: "11", guideline: "0.14 ppm" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.45 pCi/L", legal: "5 pCi/L", times: "9", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "40.7 ppb", legal: "80 ppb", times: "272", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Barium", level: "7.85 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Manganese", level: "0.426 ppb", legal: null, guideline: "100 ppb" },
+        { name: "PFBS (forever chemical)", level: "2.10 ppt", legal: null, guideline: "2,000 ppt" },
+        { name: "PFPeA (forever chemical)", level: "1.07 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "Strontium", level: "0.383 ppb", legal: null, guideline: "1,500 ppb" },
+        { name: "Vanadium", level: "3.02 ppb", legal: null, guideline: "21 ppb" }
+      ]
+    },
+    polkne: {
+      name: "Polk County Utilities (Northeast)", pws: "FL6530617", pop: "60,557", set: 2026,
+      exceed: [
+        { name: "1,2,3-Trichloropropane", effect: "Cancer", level: "0.00308 ppb", legal: null, times: "4.4", guideline: "0.0007 ppb" },
+        { name: "Arsenic", effect: "Cancer", level: "0.0833 ppb", legal: "10 ppb", times: "21", guideline: "0.004 ppb" },
+        { name: "Chromium (hexavalent)", effect: "Cancer", level: "0.0507 ppb", legal: null, times: "2.5", guideline: "0.02 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "26.2 ppb", legal: "60 ppb", times: "262", guideline: "0.1 ppb" },
+        { name: "Haloacetic acids (HAA9)", effect: "Cancer", level: "36.8 ppb", legal: null, times: "614", guideline: "0.06 ppb" },
+        { name: "Nitrate", effect: "Cancer", level: "1.01 ppm", legal: "10 ppm", times: "7.2", guideline: "0.14 ppm" },
+        { name: "PFHxS (a “forever chemical”)", effect: null, level: "0.850 ppt", legal: "10 ppt", times: "850", guideline: "0.001 ppt" },
+        { name: "PFOS (a “forever chemical”)", effect: null, level: "5.51 ppt", legal: "4 ppt (proposed)", times: "18", guideline: "0.3 ppt" },
+        { name: "PFOA (a “forever chemical”)", effect: "Cancer", level: "2.64 ppt", legal: "4 ppt (proposed)", times: "29", guideline: "0.09 ppt" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "1.30 pCi/L", legal: "5 pCi/L", times: "26", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "50.0 ppb", legal: "80 ppb", times: "333", guideline: "0.15 ppb" },
+        { name: "Uranium", effect: "Cancer", level: "1.00 pCi/L", legal: "20 pCi/L", times: "2.3", guideline: "0.43 pCi/L" }
+      ],
+      other: [
+        { name: "Aluminum", level: "9.83 ppb", legal: null, guideline: "600 ppb" },
+        { name: "Barium", level: "21.7 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Chlorate", level: "320.6 ppb", legal: null, guideline: "210 ppb" },
+        { name: "Manganese", level: "3.76 ppb", legal: null, guideline: "100 ppb" },
+        { name: "PFBS (forever chemical)", level: "1.48 ppt", legal: null, guideline: "2,000 ppt" },
+        { name: "PFHxA (forever chemical)", level: "0.292 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "PFPeA (forever chemical)", level: "0.258 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "Strontium", level: "0.0642 ppb", legal: null, guideline: "1,500 ppb" },
+        { name: "Vanadium", level: "2.27 ppb", legal: null, guideline: "21 ppb" }
+      ]
+    },
+    waverly: {
+      name: "Waverly Water System", pws: "FL6535707", pop: "1,479", set: 2026,
+      exceed: [
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "33.5 ppb", legal: "60 ppb", times: "335", guideline: "0.1 ppb" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "1.30 pCi/L", legal: "5 pCi/L", times: "26", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "52.2 ppb", legal: "80 ppb", times: "348", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Barium", level: "137.0 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Dalapon", level: "0.138 ppb", legal: "200 ppb", guideline: null },
+        { name: "Manganese", level: "2.63 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrate", level: "0.0183 ppm", legal: "10 ppm", guideline: "0.14 ppm" },
+        { name: "Uranium", level: "0.11 pCi/L", legal: "20 pCi/L", guideline: "0.43 pCi/L" },
+        { name: "Xylenes (total)", level: "0.859 ppb", legal: "10,000 ppb", guideline: "1,800 ppb" }
+      ]
+    },
+    fortmeade: {
+      name: "City of Fort Meade", pws: "FL6530320", pop: "5,455", set: 2026,
+      exceed: [
+        { name: "Arsenic", effect: "Cancer", level: "0.500 ppb", legal: "10 ppb", times: "125", guideline: "0.004 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "14.8 ppb", legal: "60 ppb", times: "148", guideline: "0.1 ppb" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.81 pCi/L", legal: "5 pCi/L", times: "16", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "28.0 ppb", legal: "80 ppb", times: "187", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Barium", level: "23.5 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Fluoride", level: "0.370 ppm", legal: "4 ppm", guideline: "100 ppb" },
+        { name: "Manganese", level: "0.6 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Toluene", level: "0.0760 ppb", legal: "1,000 ppb", guideline: "150 ppb" }
+      ]
+    },
+    frostproof: {
+      name: "City of Frostproof", pws: "FL6530627", pop: "3,550", set: 2026,
+      exceed: [
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "34.0 ppb", legal: "60 ppb", times: "340", guideline: "0.1 ppb" },
+        { name: "PFHxS (a “forever chemical”)", effect: null, level: "1.70 ppt", legal: "10 ppt", times: "1,700", guideline: "0.001 ppt" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "1.83 pCi/L", legal: "5 pCi/L", times: "37", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "56.8 ppb", legal: "80 ppb", times: "379", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Barium", level: "58.9 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Fluoride", level: "0.232 ppm", legal: "4 ppm", guideline: null },
+        { name: "Manganese", level: "2.94 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrate", level: "0.0372 ppm", legal: "10 ppm", guideline: "0.14 ppm" },
+        { name: "Uranium", level: "0.01 pCi/L", legal: "20 pCi/L", guideline: "0.43 pCi/L" }
+      ]
+    },
+    lakealfred: {
+      name: "City of Lake Alfred", pws: "FL6530321", pop: "5,584", set: 2026,
+      exceed: [
+        { name: "Arsenic", effect: "Cancer", level: "0.900 ppb", legal: "10 ppb", times: "225", guideline: "0.004 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "19.8 ppb", legal: "60 ppb", times: "198", guideline: "0.1 ppb" },
+        { name: "Nitrate", effect: "Cancer", level: "0.905 ppm", legal: "10 ppm", times: "6.5", guideline: "0.14 ppm" },
+        { name: "PFHxS (a “forever chemical”)", effect: null, level: "4.55 ppt", legal: "10 ppt", times: "4,550", guideline: "0.001 ppt" },
+        { name: "PFOS (a “forever chemical”)", effect: null, level: "6.10 ppt", legal: "4 ppt (proposed)", times: "20", guideline: "0.3 ppt" },
+        { name: "Radium, combined (-226 and -228)", effect: null, level: "3.16 pCi/L", legal: null, times: "63", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "41.5 ppb", legal: "80 ppb", times: "277", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Barium", level: "25.0 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Di(2-ethylhexyl) phthalate", level: "0.166 ppb", legal: "6 ppb", guideline: "3 ppb" },
+        { name: "Fluoride", level: "0.799 ppm", legal: "4 ppm", guideline: null },
+        { name: "Manganese", level: "1.17 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Selenium", level: "1.10 ppb", legal: "50 ppb", guideline: "30 ppb" },
+        { name: "Uranium", level: "0.60 pCi/L", legal: "20 pCi/L", guideline: "0.43 pCi/L" }
+      ]
+    },
+    lakehamilton: {
+      name: "Town of Lake Hamilton", pws: "FL6530977", pop: "2,430", set: 2026,
+      exceed: [
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "56.2 ppb", legal: "60 ppb", times: "562", guideline: "0.1 ppb" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.30 pCi/L", legal: "5 pCi/L", times: "6", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: null, level: "109.2 ppb", legal: "80 ppb", times: "728", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Barium", level: "17.2 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Fluoride", level: "0.190 ppm", legal: "4 ppm", guideline: null },
+        { name: "Hexachlorocyclopentadiene", level: "0.0890 ppb", legal: "50 ppb", guideline: "2 ppb" },
+        { name: "Manganese", level: "3.70 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrate", level: "0.0340 ppm", legal: "10 ppm", guideline: "0.14 ppm" }
+      ]
+    },
+    polkcity: {
+      name: "Polk City", pws: "FL6531424", pop: "2,568", set: 2026,
+      exceed: [
+        { name: "Arsenic", effect: "Cancer", level: "4.75 ppb", legal: "10 ppb", times: "1,188", guideline: "0.004 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "5.63 ppb", legal: "60 ppb", times: "56", guideline: "0.1 ppb" },
+        { name: "Nitrate", effect: "Cancer", level: "0.367 ppm", legal: "10 ppm", times: "2.6", guideline: "0.14 ppm" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.80 pCi/L", legal: "5 pCi/L", times: "16", guideline: "0.05 pCi/L" },
+        { name: "Thallium", effect: "Harm to internal organs", level: "0.600 ppb", legal: "2 ppb", times: "6", guideline: "0.1 ppb" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "6.75 ppb", legal: "80 ppb", times: "45", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Aluminum", level: "43.5 ppb", legal: null, guideline: "600 ppb" },
+        { name: "Antimony", level: "0.300 ppb", legal: "6 ppb", guideline: "1 ppb" },
+        { name: "Barium", level: "7.00 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Fluoride", level: "0.290 ppm", legal: "4 ppm", guideline: null },
+        { name: "Manganese", level: "19.5 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrite", level: "0.00513 ppm", legal: "1 ppm", guideline: null },
+        { name: "Selenium", level: "2.20 ppb", legal: "50 ppb", guideline: "30 ppb" },
+        { name: "Silver", level: "1.000 ppb", legal: null, guideline: null }
+      ]
+    },
+    eaglelake: {
+      name: "City of Eagle Lake", pws: "FL6530492", pop: "2,600", set: 2026,
+      exceed: [
+        { name: "Cadmium", effect: "Harm to the kidney", level: "1.000 ppb", legal: "5 ppb", times: "25", guideline: "0.04 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "14.0 ppb", legal: "60 ppb", times: "140", guideline: "0.1 ppb" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.79 pCi/L", legal: "5 pCi/L", times: "16", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "28.4 ppb", legal: "80 ppb", times: "189", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Aluminum", level: "34.0 ppb", legal: null, guideline: "600 ppb" },
+        { name: "Barium", level: "18.0 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Fluoride", level: "0.336 ppm", legal: "4 ppm", guideline: null },
+        { name: "Manganese", level: "0.500 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrate", level: "0.0930 ppm", legal: "10 ppm", guideline: "0.14 ppm" },
+        { name: "Selenium", level: "0.1000 ppb", legal: "50 ppb", guideline: "30 ppb" }
+      ]
+    },
+    babsonpark: {
+      name: "Babson Park", pws: "FL6530098", pop: "2,161", set: 2026,
+      exceed: [
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "27.8 ppb", legal: "60 ppb", times: "278", guideline: "0.1 ppb" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "1.45 pCi/L", legal: "5 pCi/L", times: "29", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "57.7 ppb", legal: "80 ppb", times: "385", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Barium", level: "17.0 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Manganese", level: "2.60 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Xylenes (total)", level: "0.145 ppb", legal: "10,000 ppb", guideline: "1,800 ppb" }
+      ]
+    },
+    northport: {
+      name: "North Port Utilities", pws: "FL6580651", pop: "61,163", set: 2026,
+      exceed: [
+        { name: "Arsenic", effect: "Cancer", level: "0.150 ppb", legal: "10 ppb", times: "38", guideline: "0.004 ppb" },
+        { name: "Bromodichloromethane", effect: "Cancer", level: "6.10 ppb", legal: null, times: "102", guideline: "0.06 ppb" },
+        { name: "Chlorate", effect: "Harm to the thyroid", level: "560.8 ppb", legal: null, times: "2.7", guideline: "210 ppb" },
+        { name: "Chloroform", effect: "Cancer", level: "9.40 ppb", legal: null, times: "24", guideline: "0.4 ppb" },
+        { name: "Dibromoacetic acid", effect: null, level: "1.71 ppb", legal: null, times: "57", guideline: "0.03 ppb" },
+        { name: "Dibromochloromethane", effect: "Cancer", level: "2.92 ppb", legal: null, times: "29", guideline: "0.1 ppb" },
+        { name: "Dichloroacetic acid", effect: "Cancer", level: "7.58 ppb", legal: null, times: "38", guideline: "0.2 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "13.1 ppb", legal: "60 ppb", times: "131", guideline: "0.1 ppb" },
+        { name: "Haloacetic acids (HAA9)", effect: "Cancer", level: "38.4 ppb", legal: null, times: "640", guideline: "0.06 ppb" },
+        { name: "PFOA (a “forever chemical”)", effect: "Cancer", level: "1.20 ppt", legal: "4 ppt (proposed)", times: "13", guideline: "0.09 ppt" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "1.00 pCi/L", legal: "5 pCi/L", times: "20", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "19.3 ppb", legal: "80 ppb", times: "128", guideline: "0.15 ppb" },
+        { name: "Trichloroacetic acid", effect: "Cancer", level: "2.57 ppb", legal: null, times: "26", guideline: "0.1 ppb" }
+      ],
+      other: [
+        { name: "Aluminum", level: "3.68 ppb", legal: null, guideline: "600 ppb" },
+        { name: "Barium", level: "5.72 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Bromoform", level: "0.904 ppb", legal: null, guideline: "0.5 ppb" },
+        { name: "Chromium (hexavalent)", level: "0.00825 ppb", legal: null, guideline: "0.02 ppb" },
+        { name: "Cyanide", level: "13.2 ppb", legal: "200 ppb", guideline: null },
+        { name: "Hexachlorocyclopentadiene", level: "0.0106 ppb", legal: "50 ppb", guideline: "2 ppb" },
+        { name: "Manganese", level: "11.9 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Monobromoacetic acid", level: "0.248 ppb", legal: null, guideline: "25 ppb" },
+        { name: "Monochloroacetic acid", level: "1.10 ppb", legal: null, guideline: "53 ppb" },
+        { name: "Nitrate", level: "0.0529 ppm", legal: "10 ppm", guideline: "0.14 ppm" },
+        { name: "PFBS (forever chemical)", level: "2.20 ppt", legal: null, guideline: "2,000 ppt" },
+        { name: "PFBA (forever chemical)", level: "2.55 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "PFHxA (forever chemical)", level: "1.07 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "PFOS (a “forever chemical”)", level: "0.315 ppt", legal: "4 ppt (proposed)", guideline: "0.3 ppt" },
+        { name: "PFPeA (forever chemical)", level: "1.89 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "Selenium", level: "0.360 ppb", legal: "50 ppb", guideline: "30 ppb" },
+        { name: "Strontium", level: "1.24 ppb", legal: null, guideline: "1,500 ppb" },
+        { name: "Vanadium", level: "0.476 ppb", legal: null, guideline: "21 ppb" }
+      ]
+    },
+    englewood: {
+      name: "Englewood Water District", pws: "FL6580531", pop: "38,265", set: 2026,
+      exceed: [
+        { name: "Bromodichloromethane", effect: "Cancer", level: "3.16 ppb", legal: null, times: "53", guideline: "0.06 ppb" },
+        { name: "Chloroform", effect: "Cancer", level: "9.38 ppb", legal: null, times: "23", guideline: "0.4 ppb" },
+        { name: "Chromium (hexavalent)", effect: "Cancer", level: "0.0778 ppb", legal: null, times: "3.9", guideline: "0.02 ppb" },
+        { name: "Dibromoacetic acid", effect: null, level: "2.05 ppb", legal: null, times: "68", guideline: "0.03 ppb" },
+        { name: "Dibromochloromethane", effect: "Cancer", level: "1.60 ppb", legal: null, times: "16", guideline: "0.1 ppb" },
+        { name: "Dichloroacetic acid", effect: "Cancer", level: "12.9 ppb", legal: null, times: "65", guideline: "0.2 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "19.7 ppb", legal: "60 ppb", times: "197", guideline: "0.1 ppb" },
+        { name: "Haloacetic acids (HAA9)", effect: "Cancer", level: "19.8 ppb", legal: null, times: "330", guideline: "0.06 ppb" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "14.5 ppb", legal: "80 ppb", times: "96", guideline: "0.15 ppb" },
+        { name: "Trichloroacetic acid", effect: "Cancer", level: "1.85 ppb", legal: null, times: "19", guideline: "0.1 ppb" }
+      ],
+      other: [
+        { name: "Aluminum", level: "11.0 ppb", legal: null, guideline: "600 ppb" },
+        { name: "Bromoform", level: "0.420 ppb", legal: null, guideline: "0.5 ppb" },
+        { name: "Fluoride", level: "0.0180 ppm", legal: "4 ppm", guideline: null },
+        { name: "Manganese", level: "1.000 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Monobromoacetic acid", level: "0.845 ppb", legal: null, guideline: "25 ppb" },
+        { name: "Monochloroacetic acid", level: "2.12 ppb", legal: null, guideline: "53 ppb" },
+        { name: "Nitrate", level: "0.0583 ppm", legal: "10 ppm", guideline: "0.14 ppm" },
+        { name: "Nitrite", level: "0.00450 ppm", legal: "1 ppm", guideline: null },
+        { name: "Strontium", level: "0.150 ppb", legal: null, guideline: "1,500 ppb" },
+        { name: "Vanadium", level: "0.378 ppb", legal: null, guideline: "21 ppb" }
+      ]
+    },
+    longboat: {
+      name: "Town of Longboat Key", pws: "FL6411098", pop: "7,098", set: 2026, violation: true,
+      exceed: [
+        { name: "Chromium (hexavalent)", effect: "Cancer", level: "0.0615 ppb", legal: null, times: "3.1", guideline: "0.02 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "41.7 ppb", legal: "60 ppb", times: "417", guideline: "0.1 ppb" },
+        { name: "Haloacetic acids (HAA9)", effect: "Cancer", level: "61.7 ppb", legal: null, times: "1,029", guideline: "0.06 ppb" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.51 pCi/L", legal: "5 pCi/L", times: "10", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "32.1 ppb", legal: "80 ppb", times: "214", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Aluminum", level: "64.0 ppb", legal: null, guideline: "600 ppb" },
+        { name: "Atrazine", level: "0.0210 ppb", legal: "3 ppb", guideline: "0.1 ppb" },
+        { name: "Barium", level: "14.0 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Chlorate", level: "276.3 ppb", legal: null, guideline: "210 ppb" },
+        { name: "Fluoride", level: "0.230 ppm", legal: "4 ppm", guideline: null },
+        { name: "Manganese", level: "6.59 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrate", level: "0.260 ppm", legal: "10 ppm", guideline: "0.14 ppm" },
+        { name: "PFBA (forever chemical)", level: "0.458 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "Strontium", level: "1.91 ppb", legal: null, guideline: "1,500 ppb" },
+        { name: "Vanadium", level: "1.78 ppb", legal: null, guideline: "21 ppb" }
+      ]
+    },
+    charlotte: {
+      name: "Charlotte County Utilities", pws: "FL5084100", pop: "173,078", set: 2026,
+      exceed: [
+        { name: "Arsenic", effect: "Cancer", level: "0.607 ppb", legal: "10 ppb", times: "152", guideline: "0.004 ppb" },
+        { name: "Cadmium", effect: "Harm to the kidney", level: "0.333 ppb", legal: "5 ppb", times: "8.3", guideline: "0.04 ppb" },
+        { name: "Chlorate", effect: "Harm to the thyroid", level: "660.9 ppb", legal: null, times: "3.1", guideline: "210 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "27.8 ppb", legal: "60 ppb", times: "278", guideline: "0.1 ppb" },
+        { name: "Haloacetic acids (HAA9)", effect: "Cancer", level: "24.9 ppb", legal: null, times: "415", guideline: "0.06 ppb" },
+        { name: "Nitrate", effect: "Cancer", level: "0.294 ppm", legal: "10 ppm", times: "2.1", guideline: "0.14 ppm" },
+        { name: "Nitrate and nitrite", effect: "Cancer", level: "0.329 ppm", legal: "10 ppm", times: "2.4", guideline: "0.14 ppm" },
+        { name: "PFOS (a “forever chemical”)", effect: null, level: "1.43 ppt", legal: "4 ppt (proposed)", times: "4.8", guideline: "0.3 ppt" },
+        { name: "PFOA (a “forever chemical”)", effect: "Cancer", level: "1.73 ppt", legal: "4 ppt (proposed)", times: "19", guideline: "0.09 ppt" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.65 pCi/L", legal: "5 pCi/L", times: "13", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "49.2 ppb", legal: "80 ppb", times: "328", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Aluminum", level: "61.0 ppb", legal: null, guideline: "600 ppb" },
+        { name: "Antimony", level: "0.0333 ppb", legal: "6 ppb", guideline: "1 ppb" },
+        { name: "Barium", level: "9.33 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Chromium (hexavalent)", level: "0.0314 ppb", legal: null, guideline: "0.02 ppb" },
+        { name: "Chromium (total)", level: "1.000 ppb", legal: "100 ppb", guideline: null },
+        { name: "Fluoride", level: "0.239 ppm", legal: "4 ppm", guideline: null },
+        { name: "Hexachlorocyclopentadiene", level: "0.0405 ppb", legal: "50 ppb", guideline: "2 ppb" },
+        { name: "Manganese", level: "2.55 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrite", level: "0.00267 ppm", legal: "1 ppm", guideline: null },
+        { name: "PFBS (forever chemical)", level: "5.47 ppt", legal: null, guideline: "2,000 ppt" },
+        { name: "PFBA (forever chemical)", level: "7.47 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "PFHxA (forever chemical)", level: "1.30 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "PFPeA (forever chemical)", level: "4.60 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "Selenium", level: "0.667 ppb", legal: "50 ppb", guideline: "30 ppb" },
+        { name: "Strontium", level: "1.18 ppb", legal: null, guideline: "1,500 ppb" },
+        { name: "Vanadium", level: "1.06 ppb", legal: null, guideline: "21 ppb" }
+      ]
+    },
+    puntagorda: {
+      name: "City of Punta Gorda", pws: "FL6080051", pop: "36,302", set: 2026,
+      exceed: [
+        { name: "Arsenic", effect: "Cancer", level: "1.40 ppb", legal: "10 ppb", times: "350", guideline: "0.004 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "27.0 ppb", legal: "60 ppb", times: "270", guideline: "0.1 ppb" },
+        { name: "Haloacetic acids (HAA9)", effect: "Cancer", level: "33.8 ppb", legal: null, times: "564", guideline: "0.06 ppb" },
+        { name: "PFOA (a “forever chemical”)", effect: "Cancer", level: "1.03 ppt", legal: "4 ppt (proposed)", times: "11", guideline: "0.09 ppt" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.57 pCi/L", legal: "5 pCi/L", times: "11", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "49.9 ppb", legal: "80 ppb", times: "333", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Aluminum", level: "106.5 ppb", legal: null, guideline: "600 ppb" },
+        { name: "Barium", level: "19.7 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Chromium (hexavalent)", level: "0.0215 ppb", legal: null, guideline: "0.02 ppb" },
+        { name: "Cyanide", level: "17.3 ppb", legal: "200 ppb", guideline: null },
+        { name: "Fluoride", level: "0.0940 ppm", legal: "4 ppm", guideline: null },
+        { name: "Germanium", level: "0.113 ppb", legal: null, guideline: null },
+        { name: "Manganese", level: "17.1 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrate", level: "0.270 ppm", legal: "10 ppm", guideline: "0.14 ppm" },
+        { name: "Nitrite", level: "0.0374 ppm", legal: "1 ppm", guideline: null },
+        { name: "PFBS (forever chemical)", level: "3.30 ppt", legal: null, guideline: "2,000 ppt" },
+        { name: "PFBA (forever chemical)", level: "3.15 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "PFPeA (forever chemical)", level: "1.70 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "Simazine", level: "0.0250 ppb", legal: "4 ppb", guideline: "0.1 ppb" },
+        { name: "Strontium", level: "2.91 ppb", legal: null, guideline: "1,500 ppb" },
+        { name: "Vanadium", level: "0.891 ppb", legal: null, guideline: "21 ppb" }
+      ]
+    },
+    desoto: {
+      name: "DeSoto County Water System", pws: "FL6144898", pop: "4,563", set: 2026,
+      exceed: [
+        { name: "Arsenic", effect: "Cancer", level: "0.607 ppb", legal: "10 ppb", times: "152", guideline: "0.004 ppb" },
+        { name: "Cadmium", effect: "Harm to the kidney", level: "0.333 ppb", legal: "5 ppb", times: "8.3", guideline: "0.04 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "38.5 ppb", legal: "60 ppb", times: "385", guideline: "0.1 ppb" },
+        { name: "Nitrate", effect: "Cancer", level: "0.294 ppm", legal: "10 ppm", times: "2.1", guideline: "0.14 ppm" },
+        { name: "Nitrate and nitrite", effect: "Cancer", level: "0.329 ppm", legal: "10 ppm", times: "2.4", guideline: "0.14 ppm" },
+        { name: "PFOA (a “forever chemical”)", effect: "Cancer", level: "2.35 ppt", legal: "4 ppt (proposed)", times: "26", guideline: "0.09 ppt" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.65 pCi/L", legal: "5 pCi/L", times: "13", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "58.7 ppb", legal: "80 ppb", times: "392", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Aluminum", level: "61.0 ppb", legal: null, guideline: "600 ppb" },
+        { name: "Antimony", level: "0.0333 ppb", legal: "6 ppb", guideline: "1 ppb" },
+        { name: "Barium", level: "9.33 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Chromium (total)", level: "1.000 ppb", legal: "100 ppb", guideline: null },
+        { name: "Fluoride", level: "0.239 ppm", legal: "4 ppm", guideline: null },
+        { name: "Hexachlorocyclopentadiene", level: "0.0405 ppb", legal: "50 ppb", guideline: "2 ppb" },
+        { name: "Manganese", level: "1.000 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrite", level: "0.00267 ppm", legal: "1 ppm", guideline: null },
+        { name: "PFBS (forever chemical)", level: "5.80 ppt", legal: null, guideline: "2,000 ppt" },
+        { name: "PFBA (forever chemical)", level: "8.25 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "PFHpA (forever chemical)", level: "0.800 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "PFHxA (forever chemical)", level: "4.05 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "PFPeA (forever chemical)", level: "5.48 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "Selenium", level: "0.667 ppb", legal: "50 ppb", guideline: "30 ppb" }
+      ]
+    },
+    wauchula: {
+      name: "City of Wauchula", pws: "FL6250329", pop: "5,000", set: 2026,
+      exceed: [
+        { name: "Antimony", effect: "Harm to the stomach and intestines", level: "3.00 ppb", legal: "6 ppb", times: "3", guideline: "1 ppb" },
+        { name: "Arsenic", effect: "Cancer", level: "1.000 ppb", legal: "10 ppb", times: "250", guideline: "0.004 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "5.80 ppb", legal: "60 ppb", times: "58", guideline: "0.1 ppb" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "3.10 pCi/L", legal: "5 pCi/L", times: "62", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "30.1 ppb", legal: "80 ppb", times: "200", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Aluminum", level: "62.0 ppb", legal: null, guideline: "600 ppb" },
+        { name: "Barium", level: "37.0 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Beryllium", level: "1.000 ppb", legal: "4 ppb", guideline: "1 ppb" },
+        { name: "Fluoride", level: "0.0470 ppm", legal: "4 ppm", guideline: null },
+        { name: "Nitrate", level: "0.0110 ppm", legal: "10 ppm", guideline: "0.14 ppm" }
+      ]
+    },
+    bowlinggreen: {
+      name: "City of Bowling Green", pws: "FL6252022", pop: "2,940", set: 2026,
+      exceed: [
+        { name: "Arsenic", effect: "Cancer", level: "2.00 ppb", legal: "10 ppb", times: "500", guideline: "0.004 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "14.2 ppb", legal: "60 ppb", times: "142", guideline: "0.1 ppb" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.90 pCi/L", legal: "5 pCi/L", times: "18", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "45.8 ppb", legal: "80 ppb", times: "305", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Aluminum", level: "47.0 ppb", legal: null, guideline: "600 ppb" },
+        { name: "Barium", level: "52.0 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Chromium (total)", level: "2.00 ppb", legal: "100 ppb", guideline: null },
+        { name: "Fluoride", level: "0.160 ppm", legal: "4 ppm", guideline: null },
+        { name: "Manganese", level: "0.850 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrate", level: "0.0103 ppm", legal: "10 ppm", guideline: "0.14 ppm" },
+        { name: "Selenium", level: "2.00 ppb", legal: "50 ppb", guideline: "30 ppb" }
+      ]
+    },
+    zolfosprings: {
+      name: "City of Zolfo Springs", pws: "FL6250332", pop: "2,062", set: 2026,
+      exceed: [
+        { name: "Cadmium", effect: "Harm to the kidney", level: "1.000 ppb", legal: "5 ppb", times: "25", guideline: "0.04 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "13.6 ppb", legal: "60 ppb", times: "136", guideline: "0.1 ppb" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "53.7 ppb", legal: "80 ppb", times: "358", guideline: "0.15 ppb" }
+      ],
+      other: [
+        { name: "Aluminum", level: "59.0 ppb", legal: null, guideline: "600 ppb" },
+        { name: "Antimony", level: "0.1000 ppb", legal: "6 ppb", guideline: "1 ppb" },
+        { name: "Barium", level: "43.0 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Fluoride", level: "1.01 ppm", legal: "4 ppm", guideline: null },
+        { name: "Manganese", level: "1.000 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Nitrate", level: "0.102 ppm", legal: "10 ppm", guideline: "0.14 ppm" }
+      ]
+    },
+    usf: {
+      name: "University of South Florida", pws: "FL6291882", pop: "47,586", set: 2026,
+      exceed: [
+        { name: "Arsenic", effect: "Cancer", level: "0.300 ppb", legal: "10 ppb", times: "75", guideline: "0.004 ppb" },
+        { name: "Bromodichloromethane", effect: "Cancer", level: "8.31 ppb", legal: null, times: "139", guideline: "0.06 ppb" },
+        { name: "Bromoform", effect: "Cancer", level: "1.47 ppb", legal: null, times: "2.9", guideline: "0.5 ppb" },
+        { name: "Chloroform", effect: "Cancer", level: "8.33 ppb", legal: null, times: "21", guideline: "0.4 ppb" },
+        { name: "Chromium (hexavalent)", effect: "Cancer", level: "0.163 ppb", legal: null, times: "8.1", guideline: "0.02 ppb" },
+        { name: "Dibromoacetic acid", effect: null, level: "2.01 ppb", legal: null, times: "67", guideline: "0.03 ppb" },
+        { name: "Dibromochloromethane", effect: "Cancer", level: "6.57 ppb", legal: null, times: "66", guideline: "0.1 ppb" },
+        { name: "Dichloroacetic acid", effect: "Cancer", level: "6.09 ppb", legal: null, times: "30", guideline: "0.2 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "12.0 ppb", legal: "60 ppb", times: "120", guideline: "0.1 ppb" },
+        { name: "Haloacetic acids (HAA9)", effect: "Cancer", level: "19.8 ppb", legal: null, times: "330", guideline: "0.06 ppb" },
+        { name: "Nitrate", effect: "Cancer", level: "0.765 ppm", legal: "10 ppm", times: "5.5", guideline: "0.14 ppm" },
+        { name: "PFHxS (a “forever chemical”)", effect: null, level: "11.0 ppt", legal: "10 ppt", times: "11,000", guideline: "0.001 ppt" },
+        { name: "PFOS (a “forever chemical”)", effect: null, level: "24.0 ppt", legal: "4 ppt (proposed)", times: "80", guideline: "0.3 ppt" },
+        { name: "PFOA (a “forever chemical”)", effect: "Cancer", level: "10.3 ppt", legal: "4 ppt (proposed)", times: "114", guideline: "0.09 ppt" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "4.00 pCi/L", legal: "5 pCi/L", times: "80", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "24.9 ppb", legal: "80 ppb", times: "166", guideline: "0.15 ppb" },
+        { name: "Trichloroacetic acid", effect: "Cancer", level: "2.41 ppb", legal: null, times: "24", guideline: "0.1 ppb" },
+        { name: "Uranium", effect: "Cancer", level: "1.14 pCi/L", legal: "20 pCi/L", times: "2.6", guideline: "0.43 pCi/L" }
+      ],
+      other: [
+        { name: "1,4-Dioxane", level: "0.160 ppb", legal: null, guideline: "0.35 ppb" },
+        { name: "Barium", level: "29.0 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Chlorate", level: "109.9 ppb", legal: null, guideline: "210 ppb" },
+        { name: "Fluoride", level: "0.0800 ppm", legal: "4 ppm", guideline: null },
+        { name: "Manganese", level: "8.35 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Monobromoacetic acid", level: "1.16 ppb", legal: null, guideline: "25 ppb" },
+        { name: "Monochloroacetic acid", level: "0.359 ppb", legal: null, guideline: "53 ppb" },
+        { name: "PFBS (forever chemical)", level: "13.0 ppt", legal: null, guideline: "2,000 ppt" },
+        { name: "PFBA (forever chemical)", level: "7.45 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "PFHpA (forever chemical)", level: "3.90 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "PFHxA (forever chemical)", level: "7.05 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "PFPeA (forever chemical)", level: "9.40 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "Strontium", level: "0.635 ppb", legal: null, guideline: "1,500 ppb" },
+        { name: "Vanadium", level: "2.83 ppb", legal: null, guideline: "21 ppb" }
+      ]
+    },
+    macdill: {
+      name: "MacDill Air Force Base", pws: "FL6296193", pop: "11,965", set: 2026,
+      exceed: [
+        { name: "Bromodichloromethane", effect: "Cancer", level: "8.38 ppb", legal: null, times: "140", guideline: "0.06 ppb" },
+        { name: "Bromoform", effect: "Cancer", level: "1.78 ppb", legal: null, times: "3.6", guideline: "0.5 ppb" },
+        { name: "Chloroform", effect: "Cancer", level: "10.0 ppb", legal: null, times: "25", guideline: "0.4 ppb" },
+        { name: "Chromium (hexavalent)", effect: "Cancer", level: "0.0596 ppb", legal: null, times: "3", guideline: "0.02 ppb" },
+        { name: "Dibromoacetic acid", effect: null, level: "2.43 ppb", legal: null, times: "81", guideline: "0.03 ppb" },
+        { name: "Dibromochloromethane", effect: "Cancer", level: "5.79 ppb", legal: null, times: "58", guideline: "0.1 ppb" },
+        { name: "Dichloroacetic acid", effect: "Cancer", level: "8.73 ppb", legal: null, times: "44", guideline: "0.2 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "13.6 ppb", legal: "60 ppb", times: "136", guideline: "0.1 ppb" },
+        { name: "Haloacetic acids (HAA9)", effect: "Cancer", level: "27.8 ppb", legal: null, times: "463", guideline: "0.06 ppb" },
+        { name: "PFHxS (a “forever chemical”)", effect: null, level: "2.63 ppt", legal: "10 ppt", times: "2,625", guideline: "0.001 ppt" },
+        { name: "PFOS (a “forever chemical”)", effect: null, level: "5.43 ppt", legal: "4 ppt (proposed)", times: "18", guideline: "0.3 ppt" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "26.0 ppb", legal: "80 ppb", times: "173", guideline: "0.15 ppb" },
+        { name: "Trichloroacetic acid", effect: "Cancer", level: "1.02 ppb", legal: null, times: "10", guideline: "0.1 ppb" }
+      ],
+      other: [
+        { name: "Chlorate", level: "69.7 ppb", legal: null, guideline: "210 ppb" },
+        { name: "Manganese", level: "1.53 ppb", legal: null, guideline: "100 ppb" },
+        { name: "Monobromoacetic acid", level: "1.14 ppb", legal: null, guideline: "25 ppb" },
+        { name: "Monochloroacetic acid", level: "0.291 ppb", legal: null, guideline: "53 ppb" },
+        { name: "PFBS (forever chemical)", level: "5.05 ppt", legal: null, guideline: "2,000 ppt" },
+        { name: "PFBA (forever chemical)", level: "4.60 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "PFHxA (forever chemical)", level: "4.28 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "PFPeA (forever chemical)", level: "5.65 ppt", legal: null, guideline: "1,000 ppt" },
+        { name: "Strontium", level: "0.184 ppb", legal: null, guideline: "1,500 ppb" },
+        { name: "Vanadium", level: "0.0613 ppb", legal: null, guideline: "21 ppb" }
+      ]
+    },
+    stleo: {
+      name: "St. Leo University", pws: "FL6515161", pop: "2,501", set: 2026, violation: true,
+      exceed: [
+        { name: "Arsenic", effect: "Cancer", level: "1.40 ppb", legal: "10 ppb", times: "350", guideline: "0.004 ppb" },
+        { name: "Haloacetic acids (HAA5)", effect: "Cancer", level: "2.18 ppb", legal: "60 ppb", times: "22", guideline: "0.1 ppb" },
+        { name: "Nitrate", effect: "Cancer", level: "1.71 ppm", legal: "10 ppm", times: "12", guideline: "0.14 ppm" },
+        { name: "Radium, combined (-226 and -228)", effect: "Cancer", level: "0.63 pCi/L", legal: "5 pCi/L", times: "13", guideline: "0.05 pCi/L" },
+        { name: "Total trihalomethanes (TTHMs)", effect: "Cancer", level: "9.39 ppb", legal: "80 ppb", times: "63", guideline: "0.15 ppb" },
+        { name: "Uranium", effect: "Cancer", level: "1.40 pCi/L", legal: null, times: "3.3", guideline: "0.43 pCi/L" }
+      ],
+      other: [
+        { name: "Barium", level: "6.00 ppb", legal: "2,000 ppb", guideline: "700 ppb" },
+        { name: "Manganese", level: "2.24 ppb", legal: null, guideline: "100 ppb" }
+      ]
     }
   },
   zipMap: {
@@ -746,8 +1357,8 @@ window.TB_WATER_DATA = {
     "34229": "sarasotaco", "34231": "sarasotaco", "34232": "sarasotaco", "34233": "sarasotaco",
     "34234": "sarasotaco", "34235": "sarasotaco", "34236": "sarasotaco", "34237": "sarasotaco",
     "34238": "sarasotaco", "34239": "sarasotaco", "34240": "sarasotaco", "34241": "sarasotaco",
-    "34242": "sarasotaco", "34275": "sarasotaco", "34285": "sarasotaco", "34287": "sarasotaco",
-    "34288": "sarasotaco", "34289": "sarasotaco", "34292": "sarasotaco", "34293": "sarasotaco",
+    "34242": "sarasotaco", "34275": "sarasotaco", "34285": "sarasotaco", "34287": "northport",
+    "34288": "northport", "34289": "northport", "34292": "sarasotaco", "34293": "sarasotaco",
     "33801": "lakeland", "33803": "lakeland", "33805": "lakeland", "33809": "lakeland",
     "33810": "lakeland", "33811": "lakeland", "33812": "lakeland", "33813": "lakeland", "33815": "lakeland",
     "33880": "winterhaven", "33881": "winterhaven", "33884": "winterhaven",
@@ -756,12 +1367,25 @@ window.TB_WATER_DATA = {
     "32812": "ouc", "32814": "ouc", "32822": "ouc", "32824": "ouc", "32827": "ouc",
     "32829": "ouc", "32832": "ouc", "32839": "ouc",
     "34741": "toho", "34743": "toho", "34744": "toho", "34746": "toho",
-    "34747": "toho", "34758": "toho", "34759": "toho"
+    "34747": "toho", "34758": "toho", "34759": "toho",
+    /* 2026-12-28: the ZIPs Christian circled on the coverage map. Each is the utility that serves at least half of the
+       ZIP's residents who are on a utility (US EPA service-area boundaries against 2020 census blocks). */
+    "33503": "hillssc", "33550": "hillssc", "33574": "stleo", "33620": "usf", "33621": "macdill",
+    "33744": "pinellas", "33823": "auburndale", "33827": "babsonpark", "33830": "bartow", "33834": "bowlinggreen",
+    "33838": "dundee", "33839": "eaglelake", "33841": "fortmeade", "33843": "frostproof", "33844": "hainescity",
+    "33847": "fortmeade", "33848": "toho", "33850": "lakealfred", "33851": "lakehamilton", "33853": "lakewales",
+    "33859": "lakewales", "33860": "polksw", "33868": "polkcity", "33873": "wauchula", "33877": "waverly",
+    "33890": "zolfosprings", "33897": "polkne", "33898": "lakewales", "33946": "charlotte", "33947": "charlotte",
+    "33948": "charlotte", "33950": "puntagorda", "33952": "charlotte", "33953": "charlotte", "33954": "charlotte",
+    "33980": "charlotte", "33981": "charlotte", "33983": "charlotte", "34215": "manatee", "34223": "englewood",
+    "34224": "charlotte", "34228": "longboat", "34250": "manatee", "34269": "desoto", "34286": "northport",
+    "34291": "northport", "34679": "pasco", "34681": "pinellas"
   },
   /* No more 3-digit guessing (2026-11-13): "335" sent Dade City, San Antonio and five Sumter County towns to
      Hillsborough's report, "347" sent Lake County to Kissimmee's, "342" sent Charlotte and DeSoto to Sarasota's.
      A ZIP gets a report only when zipMap names its utility. serviceZips is every ZIP in the counties the site
-     says Dave serves (Pinellas, Hillsborough, Pasco, Hernando, Manatee, Sarasota, Polk, Orange, Osceola), from
+     says Dave serves (Pinellas, Hillsborough, Pasco, Hernando, Manatee, Sarasota, Polk, Orange, Osceola; the Charlotte,
+     Hardee, Lake and DeSoto ZIPs Christian circled were added 2026-12-28), from
      the zipcodes package: in it without a utility = "no report on file, call Dave"; not in it = out of area.
      prefixMap stays empty so a browser holding the old script.js does not break. */
   prefixMap: {},
@@ -797,6 +1421,7 @@ window.TB_WATER_DATA = {
     "34668", "34669", "34673", "34674", "34677", "34679", "34680", "34681", "34682", "34683", "34684", "34685", "34688", "34689",
     "34690", "34691", "34692", "34695", "34697", "34698", "34734", "34739", "34740", "34741", "34742", "34743", "34744", "34745",
     "34746", "34747", "34758", "34759", "34760", "34761", "34769", "34770", "34771", "34772", "34773", "34777", "34778", "34786",
-    "34787"
+    "34787",
+    "33834", "33865", "33873", "33890", "33946", "33947", "33948", "33950", "33952", "33953", "33954", "33980", "33981", "33983", "34224", "34269", "34714"
   ]
 };
