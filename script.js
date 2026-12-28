@@ -2,6 +2,53 @@
    Mobile menu, sticky header state, scroll reveal,
    hero video controls, mailto form composer. */
 
+/* ---------- How the visitor found the site (2026-12-28, Christian: "figure out where everyone came from") ----------
+   Read once per visit from the link they arrived on (utm tags, fbclid, gclid) or the page they came from, and kept in
+   this browser only (localStorage, 120 days) so a visitor who clicks an ad today and fills the form next week is still
+   counted for the ad. Both forms send it to Dave as "Found us through"; the console's Stats counts leads and new
+   customers by it. Nothing here goes to Meta or anywhere else. Ads tag their link with utm_source=meta&utm_medium=paid
+   (the Ads Guide); the Google listing's website link with utm_source=google&utm_medium=listing. */
+const tbwFoundUs = (() => {
+  const KEY = "tbw-found", DAYS = 120;
+  const label = (s) => {
+    const src = (s.src || "").toLowerCase(), med = (s.med || "").toLowerCase(), ref = (s.ref || "").toLowerCase();
+    const paid = /paid|cpc|ad/.test(med);
+    let out;
+    if (/^(meta|facebook|fb|instagram|ig)$/.test(src)) out = paid ? "Facebook or Instagram ad" : "Facebook or Instagram";
+    else if (src === "google" && med === "listing") out = "Google listing (Maps)";
+    else if (src === "google") out = paid ? "Google ad" : "Google";
+    else if (s.gclid) out = "Google ad";
+    else if (s.fbclid) out = "Facebook or Instagram (a post or link)";
+    else if (src) out = src + (med ? " (" + med + ")" : "");
+    else if (/(^|\.)google\./.test(ref)) out = "Google search";
+    else if (/(^|\.)(facebook|instagram|fb)\.(com|me)$/.test(ref)) out = "Facebook or Instagram (a post or link)";
+    else if (/(^|\.)(bing|yahoo|duckduckgo)\./.test(ref)) out = "Other search engine";
+    else if (/chatgpt|openai|perplexity|gemini|copilot|claude/.test(ref)) out = "An AI assistant";
+    else if (/(^|\.)yelp\./.test(ref)) out = "Yelp";
+    else if (ref) out = "A link on " + ref;
+    else out = "Typed the address, a saved link or a text";
+    return out + (s.camp ? ", " + s.camp : "") + (s.ad ? ", " + s.ad : "");
+  };
+  let first = null, now = null;
+  try {
+    const q = new URLSearchParams(location.search);
+    let ref = "";
+    try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+    if (/(^|\.)tbwater\.com$|christianaibuilder\.github\.io|^127\.|^localhost$/.test(ref)) ref = "";
+    now = { src: q.get("utm_source") || "", med: q.get("utm_medium") || "", camp: q.get("utm_campaign") || "", ad: q.get("utm_content") || "",
+            fbclid: q.has("fbclid"), gclid: q.has("gclid") || q.has("gbraid") || q.has("wbraid"), ref, at: Date.now() };
+    const tagged = now.src || now.fbclid || now.gclid || now.ref;
+    try { first = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { first = null; }
+    if (first && Date.now() - (first.at || 0) > DAYS * 864e5) first = null;
+    if (!first && tagged) { first = now; localStorage.setItem(KEY, JSON.stringify(first)); }
+  } catch (e) {}
+  return () => {
+    const a = first ? label(first) : now ? label(now) : "Unknown";
+    const b = now && (now.src || now.fbclid || now.gclid || now.ref) ? label(now) : "";
+    return b && b !== a ? a + " (came back through " + b + ")" : a;
+  };
+})();
+
 /* ---------- Form screen (2026-12-02, Christian) ----------
    Sales pitches, scams, bots and fake details never reach Formspree: they used up the 50 free
    submissions a month and wasted Dave's time (a lead-finder ad, a cleaning company, a "contractor"
@@ -667,6 +714,7 @@ window.TBW_SCREEN = (() => {
         lead["Worst in their water"] = topConcerns || "(no report generated)";
         lead["OK for Dave to reach out once"] = consentOK ? "Yes - they ticked the box" : "No - they did not tick the box";
         lead["Came from"] = "tbwater.com water report";
+        lead["Found us through"] = tbwFoundUs();
 
         fetch(endpoint, {
           method: "POST",
@@ -854,6 +902,7 @@ window.TBW_SCREEN = (() => {
       lead["Their message"] = val("Message") || "(no message)";
       lead["OK to contact later"] = consentBox && consentBox.checked ? "Yes - they ticked the box" : "Not given";
       lead["Came from"] = "tbwater.com contact form";
+      lead["Found us through"] = tbwFoundUs();
 
       const button = contactForm.querySelector('button[type="submit"]');
       const note = contactForm.querySelector(".form-note");
