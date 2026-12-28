@@ -738,6 +738,11 @@ window.TB_WATER_DATA = {
     "34207": "manatee", "34208": "manatee", "34209": "manatee", "34210": "manatee",
     "34211": "manatee", "34212": "manatee", "34219": "manatee", "34221": "manatee",
     "34222": "manatee", "34243": "manatee", "34251": "manatee",
+    // 2026-12-28: Anna Maria Island (Anna Maria 34216, Holmes Beach 34217, Bradenton Beach 34218) is supplied by
+    // Manatee County Utilities (the county's boil-water notices for the island, and two local water companies' utility
+    // pages). EWG's ZIP search wrongly gives these a 290-person "Manatee Utilities" system in Chiefland, so the
+    // 11-13 scrape skipped them and the site said "no report yet" (a visitor in Anna Maria hit it).
+    "34216": "manatee", "34217": "manatee", "34218": "manatee",
     "34229": "sarasotaco", "34231": "sarasotaco", "34232": "sarasotaco", "34233": "sarasotaco",
     "34234": "sarasotaco", "34235": "sarasotaco", "34236": "sarasotaco", "34237": "sarasotaco",
     "34238": "sarasotaco", "34239": "sarasotaco", "34240": "sarasotaco", "34241": "sarasotaco",
