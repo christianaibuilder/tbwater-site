@@ -513,13 +513,18 @@ window.TBW_SCREEN = (() => {
     ));
     const timesNum = (t) => parseFloat(String(t).replace(/,/g, "")) || 0;
 
+    // EWG still prints the PFOA and PFOS limits as "proposed". EPA made 4 ppt final in April 2024; utilities have until
+    // April 2029 to meet it (epa.gov/sdwa, read 2026-12-29).
+    const legalText = (c) => (/PFO[AS]\b/.test(c.name) && /proposed/.test(c.legal || "")
+      ? "4 ppt, which utilities must meet by 2029" : c.legal);
+
     const contaminantCard = (c, isExceed) => `
       <article class="wr-card">
         <h4>${esc(c.name)}</h4>
         ${c.effect ? `<p class="wr-effect">Potential effect: ${esc(c.effect)}</p>` : ""}
         <div class="wr-chips">
           <span>This utility: ${esc(c.level)}</span>
-          <span>${c.legal ? `Legal limit: ${esc(c.legal)}` : "No legal limit"}</span>
+          <span>${c.legal ? `Legal limit: ${esc(legalText(c))}` : "No legal limit"}</span>
         </div>
         ${isExceed && c.times ? `
         <div class="wr-times">
@@ -543,6 +548,7 @@ window.TBW_SCREEN = (() => {
           <span class="wr-pop">Serves about ${esc(u.pop)} people &middot; ZIP ${esc(zip)}</span>
         </div>
         <p class="wr-well"><b>On a private well?</b> This report is for city water. Call Dave and tell him what your well water is doing: a smell, stains or scale.</p>
+        ${(waterData.splitZips || {})[zip] ? `<p class="wr-well"><b>More than one utility serves ${esc(zip)}.</b> This is the report for ${esc(u.name)}. If your water bill names a different one, call Dave and he&rsquo;ll go over yours.</p>` : ""}
         <p class="wr-overview">${esc(status)}</p>
         <div class="wr-summary">
           <strong>${u.exceed.length}</strong>

@@ -2157,19 +2157,21 @@ body.layout-c .product-card .button { padding: 0.58rem 0.9rem; font-size: 0.84re
   }
 }
 
-/* Lease strip */
+/* Lease strip: a real lease install beside the four prices (Christian 2026-12-29) */
 .lease-options {
   margin-top: 2.4rem;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center;
-  padding: clamp(1.75rem, 4vw, 2.75rem);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  overflow: hidden;
   border-radius: var(--radius-lg);
   background: linear-gradient(150deg, var(--ink) 0%, var(--ink-3) 80%);
   color: #fff;
   box-shadow: var(--shadow-lg);
 }
+.lease-photo { position: relative; margin: 0; min-height: 22rem; }
+.lease-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 35%; }
+.lease-photo figcaption { position: absolute; left: 0.9rem; bottom: 0.9rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: rgba(10, 37, 54, 0.82); color: #fff; font-size: 0.82rem; font-weight: 600; }
+.lease-body { display: grid; align-content: center; gap: clamp(1.6rem, 3vw, 2.2rem); padding: clamp(1.5rem, 3.5vw, 2.75rem); }
 
 .lease-intro h3 {
   color: #fff;
@@ -2717,8 +2719,6 @@ textarea:focus-visible {
   .contact .section-inner { grid-template-columns: 1fr; }
 
   .about-media { max-width: 30rem; }
-  .lease-options { grid-template-columns: 1fr; }
-  .lease-grid { grid-template-columns: repeat(4, 1fr); }
 
   .site-footer .section-inner { grid-template-columns: 1fr 1fr; }
 }
@@ -2783,7 +2783,8 @@ textarea:focus-visible {
 }
 
 @media (max-width: 860px) {
-  .lease-grid { grid-template-columns: repeat(2, 1fr); }
+  .lease-options { grid-template-columns: 1fr; }
+  .lease-photo { min-height: 0; aspect-ratio: 5 / 4; }
   .hardness-band { grid-template-columns: 1fr; }
 }
 
@@ -2792,7 +2793,12 @@ textarea:focus-visible {
 
   .feature-grid, .path-grid { grid-template-columns: 1fr; }
   .product-grid { grid-template-columns: 1fr; }
-  .lease-grid { grid-template-columns: 1fr; }
+  /* phone: each lease is one row, price on the left, so the four fit on one screen */
+  .lease-grid { grid-template-columns: 1fr; gap: 0.7rem; }
+  .lease-grid article { display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: center; gap: 0.9rem; padding: 0.95rem 1.1rem; text-align: left; }
+  .lease-grid strong { margin: 0; }
+  .lease-grid article > span { font-size: 0.92rem; }
+  .lease-grid .lease-best { margin-top: 0.6rem; }
   .check-steps li { grid-template-columns: 38px 1fr; column-gap: 0.8rem; }
   .check-unique { align-items: flex-start; padding-top: 0.5rem; }
   .check-unique-dot { margin-top: 0.32rem; }
@@ -2962,115 +2968,101 @@ textarea:focus-visible {
 @media (max-width: 480px) { .how-close { top: 8px; right: 8px; } }
 
 /* ---------- Services page (services.html) ----------
-   Posted service prices, one section per water type. Reuses the site's tokens, eyebrow,
-   buttons and the dark close block; the photo slots are for real photos still to be taken,
-   and nothing ships with a slot still on the page. */
+   Rebuilt 2026-12-29 (Christian): one real photo per section, each list smallest price to largest, a blue line joining
+   what is done on one visit, and a warranty that says manufacturer defects are the free part. */
 .services-page { background: var(--surface); }
 
-.svc-hero {
-  padding: clamp(2.75rem, 6vw, 4.75rem) 0 clamp(2rem, 5vw, 3.25rem);
-  background: linear-gradient(180deg, var(--foam) 0, var(--surface) 100%);
-}
-.svc-hero h1 { max-width: 15ch; font-size: clamp(2.25rem, 5.4vw, 3.75rem); margin-bottom: 1rem; }
-.svc-lede { max-width: 44rem; margin: 0 0 1.5rem; font-size: clamp(1.04rem, 1.5vw, 1.2rem); line-height: 1.6; color: var(--ink-3); }
-.svc-facts { list-style: none; margin: 0 0 1.6rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
-.svc-facts li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; font-weight: 600; color: var(--ink-2); }
-.svc-facts svg { width: 1.2rem; height: 1.2rem; flex: none; fill: none; stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.svc-hero { background: linear-gradient(180deg, var(--foam) 0, var(--surface) 100%); padding: clamp(2rem, 5vw, 4rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
+.svc-hero .section-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.75rem, 5vw, 4.5rem); align-items: center; }
+.svc-hero h1 { max-width: 13ch; margin-bottom: 1.1rem; font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.svc-lede { max-width: 34rem; margin: 0 0 1.4rem; font-size: clamp(1.06rem, 1.5vw, 1.2rem); line-height: 1.6; color: var(--ink-3); }
+.svc-facts { list-style: none; margin: 0 0 1.8rem; padding: 0; display: grid; gap: 0.55rem; }
+.svc-facts li { display: flex; align-items: flex-start; gap: 0.6rem; font-weight: 600; color: var(--ink-2); }
+.svc-facts svg { width: 1.2rem; height: 1.2rem; margin-top: 0.15rem; flex: none; fill: none; stroke: var(--brand); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.svc-hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.svc-hero-photo { margin: 0; overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 5; background: var(--foam-2); box-shadow: var(--shadow-lg); }
+.svc-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+
+.svc-section { padding: clamp(2.75rem, 6vw, 5rem) 0; scroll-margin-top: 4.5rem; }
+.svc-head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.svc-head h2, .svc-faq h2 { margin-bottom: 1.1rem; font-size: clamp(1.9rem, 4.2vw, 3rem); letter-spacing: -0.025em; text-wrap: balance; }
+.svc-head h2 { max-width: 18ch; }
 .svc-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.svc-jump a {
-  padding: 0.5rem 0.95rem; border-radius: 999px; font-size: 0.86rem; font-weight: 600; text-decoration: none;
-  color: var(--brand-dark); background: var(--surface); border: 1px solid var(--line);
-  transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
-}
-.svc-jump a:hover { border-color: var(--brand); color: var(--brand-deep); transform: translateY(-1px); }
+.svc-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.05rem; border-radius: 999px; font-size: 0.92rem; font-weight: 600; text-decoration: none; color: var(--brand-dark); background: var(--foam-2); transition: background-color 160ms ease, color 160ms ease; }
+.svc-jump a:hover { background: var(--brand-dark); color: #fff; }
 
-.svc-section { padding: clamp(2.75rem, 6vw, 4.75rem) 0; scroll-margin-top: 5.5rem; }
-.svc-section + .svc-section { border-top: 1px solid var(--line-soft); }
-.svc-alt { background: var(--foam); }
-.svc-head { max-width: 44rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
-.svc-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-bottom: 0.55rem; }
-.svc-head p { margin: 0; font-size: 1.02rem; line-height: 1.6; color: var(--body-text); }
+/* one section: the photo, then its prices */
+.jobs { display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
+.job { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); overflow: hidden; border-radius: var(--radius-lg); background: var(--foam); scroll-margin-top: 6rem; }
+.job:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.job:nth-child(even) .job-photo { order: 2; }
+.job-photo { position: relative; margin: 0; min-height: 27rem; background: var(--foam-2); }
+.job-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.job-body { align-self: center; padding: clamp(1.5rem, 3.5vw, 2.75rem); }
+.job-body h3 { margin: 0 0 0.3rem; font-size: clamp(1.45rem, 2.6vw, 2rem); letter-spacing: -0.02em; }
+.job-body > p { margin: 0 0 1.1rem; color: var(--body-text); }
+.job-list, .job-visit ul { list-style: none; margin: 0; padding: 0; }
+.job-list li:not(.job-visit) { display: flex; justify-content: space-between; align-items: baseline; gap: 1.25rem; padding: 0.72rem 0; font-size: 1.02rem; font-weight: 500; color: var(--ink); }
+.job-list > li + li:not(.job-visit) { border-top: 1px solid var(--line); }
+.job-list > .job-visit + li { border-top: 0; }
+.job-list small { display: block; margin-top: 0.1rem; font-size: 0.875rem; font-weight: 400; color: var(--body-text); }
+.job-list b { flex: none; font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); font-variant-numeric: tabular-nums; }
+/* the blue line: everything on it is done in one trip */
+.job-visit { margin: 0 0 0.5rem; }
+.job-visit-tag { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.1rem; font-size: 0.92rem; font-weight: 700; color: var(--brand-deep); }
+.job-visit-tag svg { width: 1.35rem; height: 1.35rem; padding: 0.2rem; box-sizing: border-box; flex: none; border-radius: 50%; background: var(--brand); fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.job-visit ul li { position: relative; padding-left: 1.85rem !important; }
+.job-visit ul li::before { content: ""; position: absolute; left: 0.575rem; top: 0; bottom: 0; width: 3px; background: var(--brand); }
+.job-visit ul li:last-child::before { bottom: auto; height: 1.5rem; }
+.job-visit ul li::after { content: ""; position: absolute; left: 0.3rem; top: 1.05rem; width: 0.75rem; height: 0.75rem; box-sizing: border-box; border-radius: 50%; border: 3px solid var(--brand); background: var(--foam); }
+.job-note { margin: 1.25rem 0 0; color: var(--body-text); }
 
-.svc-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.4rem, 3.5vw, 3rem); align-items: start; }
-.svc-alt .svc-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-.svc-alt .svc-photo { order: 2; }
+/* warranty: what is free, what is not. Gold label on the navy is his (2026-12-02). */
+.svc-warranty { padding: clamp(2.75rem, 6vw, 4.5rem) 0; color: #fff; background: var(--ink); scroll-margin-top: 4.5rem; }
+.warranty-wrap { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); }
+.warranty-text { max-width: 46rem; }
+.svc-warranty .eyebrow { color: var(--ink); background: var(--sun); border-color: var(--sun); }
+.svc-warranty h2 { margin: 0 0 0.8rem; color: #fff; font-size: clamp(1.8rem, 4vw, 2.9rem); letter-spacing: -0.025em; text-wrap: balance; }
+.warranty-copy { margin: 0; max-width: 38rem; font-size: 1.08rem; line-height: 1.6; color: rgba(255, 255, 255, 0.84); }
+.warranty-points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+.warranty-points li { display: grid; align-content: start; gap: 0.25rem; padding: 1.25rem 1.35rem 1.35rem; border-radius: var(--radius); background: rgba(255, 255, 255, 0.08); }
+.warranty-points b { font-weight: 600; color: var(--aqua-soft); }
+.warranty-points strong { font-family: var(--font-display); font-size: 1.65rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: #fff; }
+.warranty-points span { margin-top: 0.3rem; line-height: 1.5; color: rgba(255, 255, 255, 0.82); }
+.warranty-points .is-free { background: #fff; }
+.warranty-points .is-free b { color: var(--brand-deep); }
+.warranty-points .is-free strong { color: var(--ink); }
+.warranty-points .is-free span { color: var(--body-text); }
 
-.svc-photo {
-  position: sticky; top: 6.25rem; margin: 0; overflow: hidden; border-radius: var(--radius-lg);
-  aspect-ratio: 4 / 5; background: var(--foam-2); box-shadow: var(--shadow-md);
-}
-.svc-photo img { width: 100%; height: 100%; object-fit: cover; }
-.svc-photo figcaption {
-  position: absolute; inset: auto 0 0; padding: 2.2rem 1.1rem 0.9rem;
-  background: linear-gradient(180deg, transparent, rgba(10, 37, 54, 0.82)); color: #fff; font-size: 0.85rem; font-weight: 600;
-}
-.svc-photo-slot {
-  display: grid; place-items: center; text-align: center; padding: 1.5rem;
-  border: 2px dashed var(--brand); box-shadow: none;
-  background: repeating-linear-gradient(135deg, var(--foam) 0 14px, var(--foam-2) 14px 28px);
-}
-.svc-photo-slot svg { width: 2.6rem; height: 2.6rem; margin-inline: auto; fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.svc-photo-slot strong { display: block; margin-top: 0.7rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-deep); }
-.svc-photo-slot p { margin: 0.35rem auto 0; max-width: 18rem; font-size: 0.92rem; line-height: 1.5; color: var(--ink-3); }
-
-.svc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
-.svc-row {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.25rem; row-gap: 0.3rem; align-items: start;
-  padding: 1.1rem 1.3rem 1.15rem; background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--shadow-sm);
-}
-.svc-row h3 { grid-column: 1; margin: 0; font-size: 1.04rem; }
-.svc-row > p { grid-column: 1; margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--body-text); }
-.svc-row .svc-price {
-  grid-column: 2; grid-row: 1 / -1; align-self: start; margin: 0; text-align: right;
-  font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 1.7rem); font-weight: 800; line-height: 1.1; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums;
-}
-.svc-price small { display: block; margin-top: 0.15rem; font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; color: var(--brand-deep); letter-spacing: 0.02em; }
-.svc-row .svc-price-text { font-size: 1rem; color: var(--brand-deep); align-self: center; }
-.svc-row.lead { border: 2px solid var(--brand); box-shadow: var(--shadow-md); padding-top: 1.35rem; }
-.svc-flag {
-  position: absolute; top: -0.8rem; left: 1.1rem; padding: 0.28rem 0.8rem; border-radius: 999px;
-  background: linear-gradient(135deg, var(--brand-deep), var(--brand-dark)); color: #fff;
-  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: var(--shadow-brand);
-}
-.svc-meta { grid-column: 1; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
-.svc-meta span { padding: 0.24rem 0.65rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; color: var(--brand-dark); background: var(--foam-2); border: 1px solid var(--line); }
-
-.svc-faq-list { display: grid; gap: 0.7rem; max-width: 50rem; }
-.svc-faq-list details { padding: 0 1.25rem; background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
-.svc-faq-list summary {
-  display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 1rem 0; cursor: pointer; list-style: none;
-  font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; color: var(--ink);
-}
+.svc-faq .section-inner { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1rem, 4vw, 3rem); align-items: start; }
+.svc-faq-list { border-top: 1px solid var(--line); }
+.svc-faq-list details { border-bottom: 1px solid var(--line); }
+.svc-faq-list summary { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 44px; padding: 1.05rem 0; cursor: pointer; list-style: none; font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; color: var(--ink); }
 .svc-faq-list summary::-webkit-details-marker { display: none; }
-.svc-faq-list summary::after {
-  content: "+"; flex: none; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%;
-  background: var(--foam-2); color: var(--brand-deep); font-weight: 700; transition: transform 200ms ease;
-}
-.svc-faq-list details[open] summary::after { transform: rotate(45deg); }
-.svc-faq-list details p { margin: 0 0 1.1rem; line-height: 1.6; color: var(--body-text); }
+.svc-faq-list summary::after { content: ""; flex: none; width: 0.65rem; height: 0.65rem; margin: 0 0.3rem 0.25rem 0; border-right: 2.5px solid var(--brand); border-bottom: 2.5px solid var(--brand); transform: rotate(45deg); transition: transform 200ms ease; }
+.svc-faq-list details[open] summary::after { transform: translateY(0.25rem) rotate(225deg); }
+.svc-faq-list details p { margin: 0 0 1.25rem; max-width: 44rem; line-height: 1.65; color: var(--body-text); }
 
 .svc-close { padding: var(--section-pad) 0; color: #fff; text-align: center; background: linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 60%, var(--brand-dark) 140%); }
 .svc-close .section-inner { display: flex; flex-direction: column; align-items: center; }
 .svc-close h2 { color: #fff; margin-bottom: 0.6rem; }
 .svc-close .section-inner > p { max-width: 32rem; margin: 0 0 1.6rem; color: rgba(255, 255, 255, 0.8); }
-.svc-phone {
-  display: inline-flex; align-items: center; gap: 0.7rem; margin-bottom: 1.6rem; text-decoration: none;
-  font-family: var(--font-display); font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.01em; color: var(--aqua);
-}
+.svc-phone { display: inline-flex; align-items: center; gap: 0.7rem; margin-bottom: 1.6rem; text-decoration: none; font-family: var(--font-display); font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.01em; color: var(--aqua); }
 .svc-phone svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .svc-phone:hover { color: #fff; }
 .svc-close-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 
 @media (max-width: 900px) {
-  .svc-grid, .svc-alt .svc-grid { grid-template-columns: 1fr; }
-  /* relative, not static: the caption is absolute and must stay inside the figure */
-  .svc-photo, .svc-alt .svc-photo { position: relative; top: auto; order: 0; aspect-ratio: 4 / 3; }
+  .svc-hero .section-inner { grid-template-columns: 1fr; }
+  .svc-hero-photo { aspect-ratio: 5 / 4; }
+  .svc-hero-photo img { object-position: 50% 26%; }
 }
-@media (max-width: 560px) {
-  .svc-row { padding: 1rem 1.05rem; column-gap: 0.9rem; }
-  .svc-row .svc-price { font-size: 1.3rem; }
-  .svc-row .svc-price-text { white-space: normal; max-width: 6.5rem; }   /* "Priced by size" wraps instead of squeezing the text */
-  .svc-photo, .svc-alt .svc-photo { aspect-ratio: 5 / 4; }
+@media (max-width: 760px) {
+  .job, .job:nth-child(even) { grid-template-columns: 1fr; }
+  .job:nth-child(even) .job-photo { order: 0; }
+  .job-photo { min-height: 0; aspect-ratio: 5 / 4; }
+  .svc-faq .section-inner, .warranty-points { grid-template-columns: 1fr; }
+  .svc-hero-actions .button { flex: 1 1 100%; }
 }
 
 
