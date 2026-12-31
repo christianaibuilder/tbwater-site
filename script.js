@@ -19,11 +19,13 @@ const tbwFoundUs = (() => {
     else if (src === "google") out = paid ? "Google ad" : "Google";
     else if (s.gclid) out = "Google ad";
     else if (s.fbclid) out = "Facebook or Instagram (a post or link)";
+    else if (/yelp/.test(src)) out = "Yelp";
+    else if (/chatgpt|openai/.test(src + " " + ref)) out = "ChatGPT";      /* ChatGPT adds utm_source=chatgpt.com to its links */
     else if (src) out = src + (med ? " (" + med + ")" : "");
     else if (/(^|\.)google\./.test(ref)) out = "Google search";
     else if (/(^|\.)(facebook|instagram|fb)\.(com|me)$/.test(ref)) out = "Facebook or Instagram (a post or link)";
     else if (/(^|\.)(bing|yahoo|duckduckgo)\./.test(ref)) out = "Other search engine";
-    else if (/chatgpt|openai|perplexity|gemini|copilot|claude/.test(ref)) out = "An AI assistant";
+    else if (/perplexity|gemini|copilot|claude/.test(ref)) out = "An AI assistant";
     else if (/(^|\.)yelp\./.test(ref)) out = "Yelp";
     else if (ref) out = "A link on " + ref;
     else out = "Typed the address, a saved link or a text";
