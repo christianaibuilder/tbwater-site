@@ -77,7 +77,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261229">
+  <link rel="stylesheet" href="styles.css?v=20261231">
   <!-- tbw-meta-pixel:begin head -->
   <!-- Meta pixel, dataset "TB Water website". Event names only: PageView here, Contact and Lead in script.js.
        autoConfig is off (no button text or page metadata) and init carries no customer data;
@@ -682,9 +682,8 @@
                 <button class="card-tab" type="button" data-tab="inside">What&rsquo;s Inside</button>
               </div>
               <div class="card-panels">
-                <p class="card-panel card-panel-overview is-active">An entry whole-home softener for basic hardness and comfort improvements. <strong class="note-blue">Tank size is the only difference between the two prices.</strong></p>
+                <div class="card-panel card-panel-overview is-active"><p>An entry whole-home softener for basic hardness and comfort improvements. <strong class="note-blue">Tank size is the only difference between the two prices.</strong></p><p class="card-warn"><strong class="note-red">Softening only &mdash; this system does not remove chlorine.</strong></p></div>
                 <ul class="card-panel card-panel-inside">
-                  <li class="note-red-item"><strong class="note-red">Softening only &mdash; this system does not remove chlorine.</strong></li>
                   <li>WS-1 digital metered softener &mdash; <strong>8&times;44 tank ($2,200)</strong> or <strong>9&times;48 tank ($2,500)</strong></li>
                   <li><strong>24,000 grains</strong> (8&times;44) or <strong>32,000 grains</strong> (9&times;48) softening capacity</li>
                   <li>0.75 cu. ft. (8&times;44) or 1 cu. ft. (9&times;48) 8% cross-link resin + 10 lbs gravel</li>
@@ -717,7 +716,7 @@
                 <button class="card-tab" type="button" data-tab="inside">What&rsquo;s Inside</button>
               </div>
               <div class="card-panels">
-                <div class="card-panel card-panel-overview is-active"><p>Built for well water concerns like sulfur odor, staining, and water quality issues that need targeted treatment. <strong class="note-blue">A pressure tank can be added, priced by the size your home needs.</strong></p><p class="card-service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.6 6.6L3 18l3 3 5.1-5.1a5 5 0 0 0 6.6-6.6l-2.9 2.9-2.2-.6-.6-2.2z"/></svg><span><strong>Service:</strong> peroxide <strong>$200</strong> &amp; salt <strong>$80</strong>, every 3 to 6 months</span></p></div>
+                <div class="card-panel card-panel-overview is-active"><p>Built for well water concerns like sulfur odor, staining, and water quality issues that need targeted treatment. <strong class="note-blue">A pressure tank can be added, priced by the size your home needs.</strong></p><a class="card-service" href="services.html#well-water"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.6 6.6L3 18l3 3 5.1-5.1a5 5 0 0 0 6.6-6.6l-2.9 2.9-2.2-.6-.6-2.2z"/></svg><span><strong>Service:</strong> peroxide <strong>$200</strong> &amp; salt <strong>$80</strong>, every 3 to 6 months</span><svg class="card-service-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></a></div>
                 <ul class="card-panel card-panel-inside">
                   <li><strong>48,000-grain softening capacity</strong></li>
                   <li>WS-1 digital metered softener &mdash; 10&times;54 tank + 15&times;17 brine tank with safety float</li>
@@ -755,7 +754,7 @@
                 <button class="card-tab" type="button" data-tab="inside">What&rsquo;s Inside</button>
               </div>
               <div class="card-panels">
-                <div class="card-panel card-panel-overview is-active"><p>Improve drinking water taste and convenience with an alkaline reverse osmosis system and premium faucet options.</p><p class="card-service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.6 6.6L3 18l3 3 5.1-5.1a5 5 0 0 0 6.6-6.6l-2.9 2.9-2.2-.6-.6-2.2z"/></svg><span><strong>Service:</strong> yearly filter change &amp; pressure check, <strong>$225</strong></span></p></div>
+                <div class="card-panel card-panel-overview is-active"><p>Improve drinking water taste and convenience with an alkaline reverse osmosis system and premium faucet options.</p><a class="card-service" href="services.html#drinking-water"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.6 6.6L3 18l3 3 5.1-5.1a5 5 0 0 0 6.6-6.6l-2.9 2.9-2.2-.6-.6-2.2z"/></svg><span><strong>Service:</strong> yearly filter change &amp; pressure check, <strong>$225</strong></span><svg class="card-service-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></a></div>
                 <ul class="card-panel card-panel-inside">
                   <li>Premium 4-stage reverse osmosis system with alkaline cartridge</li>
                   <li><strong>3-gallon pressurized storage tank</strong> &mdash; a few gallons of filtered water always ready at the tap</li>
@@ -803,23 +802,28 @@
           <span class="service-strip-go">See service prices<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
         </a>
         <div class="lease-options" data-reveal>
-          <figure class="lease-photo"><img src="public/images/tbwater-photos/services/lease-rental.jpg" alt="A black TB Water lease softener and brine tank installed outside a Tampa Bay home" width="1100" height="1393" loading="lazy"><figcaption>A lease system at a Tampa Bay home</figcaption></figure>
-          <div class="lease-body">
           <div class="lease-intro">
             <p class="eyebrow eyebrow-light">Lease options</p>
             <h3>Refurbished systems that are budget friendly.</h3>
             <p>Not ready to buy? Lease a refurbished unit and get better water today!</p>
           </div>
           <div class="lease-grid">
-            <article><strong>$60<span>/mo</span></strong><span>Filter/softener refurbished unit</span></article>
-            <article><strong>$40<span>/mo</span></strong><span>Basic softener refurbished unit</span></article>
-            <article><strong>$30<span>/mo</span></strong><span>Alkaline drinking water refurbished unit</span></article>
-            <article class="lease-best">
-              <span class="lease-flag">Most popular</span>
-              <strong>$99<span>/mo</span></strong>
-              <span><b>The Works</b> &mdash; filter/softener, alkaline drinking system and salt delivery, all included</span>
+            <article>
+              <img src="public/images/tbwater-photos/services/lease-rental.jpg" alt="Refurbished TB Water filter and softener with its brine tank, installed outside a Tampa Bay home" width="1100" height="1393" loading="lazy" style="object-position:45% 30%">
+              <div><strong>$60<span>/mo</span></strong><p>Filter/softener refurbished unit</p></div>
             </article>
-          </div>
+            <article>
+              <img src="public/images/tbwater-photos/services/lease-basic-softener.jpg" alt="Basic TB Water softener and its brine tank beside a Tampa Bay home" width="640" height="800" loading="lazy">
+              <div><strong>$40<span>/mo</span></strong><p>Basic softener refurbished unit</p><p class="lease-warn">Does not remove chlorine.</p></div>
+            </article>
+            <article>
+              <img src="public/images/tbwater-photos/services/lease-alkaline-ro.jpg" alt="TB Water alkaline drinking water system and storage tank under a kitchen sink" width="640" height="800" loading="lazy">
+              <div><strong>$30<span>/mo</span></strong><p>Alkaline drinking water refurbished unit</p></div>
+            </article>
+            <article class="lease-best">
+              <img src="public/images/tbwater-photos/services/salt-pour.jpg" alt="Christian from TB Water loading a salt delivery into a brine tank" width="900" height="900" loading="lazy" style="object-position:38% 50%">
+              <div><span class="lease-flag">Most popular</span><strong>$99<span>/mo</span></strong><p><b>The Works</b> &mdash; filter/softener, alkaline drinking system and salt delivery, all included</p></div>
+            </article>
           </div>
         </div>
       </div>
@@ -1085,6 +1089,7 @@
       </nav>
       <address class="footer-contact">
         <p class="footer-heading">Reach Dave</p>
+        <a href="tel:+17277234883">(727) 723-4883</a>
         <a href="tel:+17275858686">(727) 585-8686</a>
         <a href="tel:+18133987638">(813) 398-SOFT</a>
         <a href="mailto:dave@tbwater.com">dave@tbwater.com</a>
@@ -1113,6 +1118,6 @@
   </footer>
 
   <script src="public/data/water-data.js?v=20261229"></script>
-  <script src="script.js?v=20261229"></script>
+  <script src="script.js?v=20261231"></script>
 </body>
 </html>
