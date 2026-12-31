@@ -84,7 +84,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261231">
+  <link rel="stylesheet" href="styles.css?v=20261231b">
   <!-- tbw-meta-pixel:begin head -->
   <!-- Meta pixel, dataset "TB Water website". Event names only: PageView here, Contact and Lead in script.js.
        autoConfig is off (no button text or page metadata) and init carries no customer data;
@@ -179,10 +179,10 @@
           </div>
         </div>
         <figure class="svc-hero-photos">
-          <img src="public/images/tbwater-photos/services/dave-under-sink.jpg" alt="Dave from TB Water kneeling at an open kitchen sink cabinet with his tools" width="562" height="770" style="object-position:50% 34%">
-          <img src="public/images/tbwater-photos/services/dave-filling-tank.jpg" alt="Dave from TB Water beside a filter tank with a bag of filter media" width="900" height="900">
-          <img src="public/images/tbwater-photos/services/salt-pour.jpg" alt="Christian from TB Water pouring a bag of salt into a brine tank" width="900" height="900">
-          <img src="public/images/tbwater-photos/services/dave-charcoal-van.jpg" alt="Dave pouring charcoal into a pair of tanks beside the TB Water van" width="900" height="900">
+          <span class="zoom"><img src="public/images/tbwater-photos/services/dave-under-sink.jpg" alt="Dave from TB Water kneeling at an open kitchen sink cabinet with his tools" width="562" height="770" style="object-position:50% 34%"></span>
+          <span class="zoom"><img src="public/images/tbwater-photos/services/dave-filling-tank.jpg" alt="Dave from TB Water beside a filter tank with a bag of filter media" width="900" height="900"></span>
+          <span class="zoom"><img src="public/images/tbwater-photos/services/salt-pour.jpg" alt="Christian from TB Water pouring a bag of salt into a brine tank" width="900" height="900"></span>
+          <span class="zoom"><img src="public/images/tbwater-photos/services/dave-charcoal-van.jpg" alt="Dave pouring charcoal into a pair of tanks beside the TB Water van" width="900" height="900"></span>
         </figure>
       </div>
     </section>
@@ -204,8 +204,8 @@
         <div class="jobs">
           <article class="job" id="softeners" data-reveal>
             <figure class="job-photo job-photo-pair">
-              <picture><source media="(max-width: 760px)" srcset="public/images/tbwater-photos/services/dave-charcoal-close.jpg"><img src="public/images/tbwater-photos/services/dave-charcoal-wide.jpg" alt="Dave pouring fresh charcoal through a funnel into a filter tank" width="1120" height="700" loading="lazy"></picture>
-              <picture><source media="(max-width: 760px)" srcset="public/images/tbwater-photos/services/salt-load.jpg"><img src="public/images/tbwater-photos/services/salt-load-wide.jpg" alt="A bag of solar salt being loaded into a softener's brine tank" width="1120" height="700" loading="lazy"></picture>
+              <picture class="zoom"><source media="(max-width: 760px)" srcset="public/images/tbwater-photos/services/dave-charcoal-close.jpg"><img src="public/images/tbwater-photos/services/dave-charcoal-wide.jpg" alt="Dave pouring fresh charcoal through a funnel into a filter tank" width="1120" height="700" loading="lazy"></picture>
+              <picture class="zoom"><source media="(max-width: 760px)" srcset="public/images/tbwater-photos/services/salt-load.jpg"><img src="public/images/tbwater-photos/services/salt-load-wide.jpg" alt="A bag of solar salt being loaded into a softener's brine tank" width="1120" height="700" loading="lazy"></picture>
             </figure>
             <div class="job-body">
               <h3>Softeners &amp; whole-home filters</h3>
@@ -224,8 +224,11 @@
               </ul>
             </div>
           </article>
-          <article class="job" id="drinking-water" data-reveal>
-            <figure class="job-photo"><img src="public/images/tbwater-photos/ro/ro-undersink-2.jpg" alt="TB Water alkaline reverse osmosis system and its storage tank under a kitchen sink" width="1200" height="1600" loading="lazy"></figure>
+          <article class="job job-hangs" id="drinking-water" data-reveal>
+            <figure class="job-photo job-photo-ro">
+              <span class="zoom"><img src="public/images/tbwater-photos/ro/ro-undersink-2.jpg" alt="TB Water alkaline reverse osmosis system and its storage tank under a kitchen sink" width="1200" height="1600" loading="lazy"></span>
+              <span class="zoom job-hang"><img src="public/images/tbwater-photos/ro/ro-filter-change-compare.jpg" alt="A used water filter, brown from top to bottom, standing next to a new white one" width="1200" height="1600" loading="lazy"></span>
+            </figure>
             <div class="job-body">
               <h3>Drinking water (RO)</h3>
               <p>Serviced once a year, under the sink. Dave brings the filters.</p>
@@ -244,7 +247,7 @@
             </div>
           </article>
           <article class="job" id="well-water" data-reveal>
-            <figure class="job-photo job-photo-tall"><img src="public/images/tbwater-photos/well-water/well-install-2-close.jpg" alt="TB Water peroxide well water system in black with its blue peroxide tank, outside a Tampa Bay home" width="920" height="1150" loading="lazy" style="object-position:center 8%"></figure>
+            <figure class="job-photo job-photo-tall zoom"><img src="public/images/tbwater-photos/well-water/well-install-2-close.jpg" alt="TB Water peroxide well water system in black with its blue peroxide tank, outside a Tampa Bay home" width="920" height="1150" loading="lazy" style="object-position:center 8%"></figure>
             <div class="job-body">
               <h3>Well water</h3>
               <p>For the rotten-egg smell, iron stains and hard water.</p>
@@ -261,7 +264,7 @@
             </div>
           </article>
           <article class="job" id="water-heaters" data-reveal>
-            <figure class="job-photo"><img src="public/images/tbwater-photos/services/water-heater.jpg" alt="State electric water heater in a Tampa Bay garage, next to a TB Water softener" width="1000" height="1316" loading="lazy" style="object-position:center 30%"></figure>
+            <figure class="job-photo zoom"><img src="public/images/tbwater-photos/services/water-heater.jpg" alt="State electric water heater in a Tampa Bay garage, next to a TB Water softener" width="1000" height="1316" loading="lazy" style="object-position:center 30%"></figure>
             <div class="job-body">
               <h3>Water heaters</h3>
               <p>Electric heaters only.</p>
@@ -418,6 +421,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261231"></script>
+  <script src="script.js?v=20261231b"></script>
 </body>
 </html>

@@ -2927,7 +2927,17 @@ textarea:focus-visible {
 .svc-hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 /* four real photos in one square (Christian 2026-12-31) */
 .svc-hero-photos { margin: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
-.svc-hero-photos img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.svc-hero-photos .zoom { min-height: 0; min-width: 0; }
+.svc-hero-photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* every photo on the page moves in a little under the cursor and leans toward it; on a phone, a tap does it and a
+   second tap puts it back (script.js, .zoom) */
+.zoom { display: block; overflow: hidden; }
+.zoom img { transform: translate3d(var(--zx, 0), var(--zy, 0), 0) scale(1); transition: transform 600ms cubic-bezier(.2, .7, .2, 1); }
+.zoom.is-in img { transform: translate3d(var(--zx, 0), var(--zy, 0), 0) scale(1.09); }
+@media (hover: hover) { .zoom:hover img { transform: translate3d(var(--zx, 0), var(--zy, 0), 0) scale(1.09); } }
+@media (hover: none) { .zoom { cursor: pointer; -webkit-tap-highlight-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .zoom img, .zoom.is-in img, .zoom:hover img { transform: none; } }
 
 .svc-section { padding: clamp(2.75rem, 6vw, 5rem) 0; scroll-margin-top: 4.5rem; }
 .svc-head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
@@ -2946,6 +2956,15 @@ textarea:focus-visible {
 .job-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .job-photo-pair { display: grid; grid-template-rows: 1fr 1fr; gap: 6px; background: var(--surface); }
 .job-photo-pair picture { position: relative; display: block; min-height: 0; }
+/* the RO photo with the used and new filter hanging off its corner into the white (his drawing, 2026-12-31) */
+.job-hangs { overflow: visible; }
+.job-hangs .job-photo { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; background: none; }
+.job-photo-ro > .zoom:first-child { position: absolute; inset: 0; border-radius: inherit; }
+.zoom.job-hang { position: absolute; z-index: 1; right: 1rem; bottom: 1rem; width: 11.5rem; aspect-ratio: 4 / 5; border: 6px solid var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.job-hang img { object-position: center 70%; }
+@media (min-width: 1240px) { .zoom.job-hang { right: -2.4rem; bottom: -2.1rem; width: 13rem; } }
+@media (min-width: 1360px) { .zoom.job-hang { right: -5rem; width: 14.5rem; } }
+@media (min-width: 1560px) { .zoom.job-hang { right: -9rem; width: 17.5rem; } }
 .job-body { align-self: center; padding: clamp(1.5rem, 3.5vw, 2.75rem); }
 .job-body h3 { margin: 0 0 0.3rem; font-size: clamp(1.45rem, 2.6vw, 2rem); letter-spacing: -0.02em; }
 .job-body > p { margin: 0 0 1.1rem; color: var(--body-text); }
@@ -3012,6 +3031,9 @@ textarea:focus-visible {
   .job-photo-tall { aspect-ratio: 1; }
   .job-photo-pair { aspect-ratio: auto; grid-template: auto / 1fr 1fr; }
   .job-photo-pair picture { aspect-ratio: 4 / 5; }
+  .job-hangs { overflow: hidden; }
+  .job-hangs .job-photo { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; aspect-ratio: auto; border-radius: 0; background: var(--surface); }
+  .job-photo-ro > .zoom, .job-photo-ro > .zoom:first-child { position: relative; inset: auto; width: auto; aspect-ratio: 3 / 4; border: 0; border-radius: 0; box-shadow: none; }
   .svc-faq .section-inner, .warranty-points { grid-template-columns: 1fr; }
   .svc-hero-actions .button { flex: 1 1 100%; }
   .svc-phones { grid-template-columns: 1fr; }

@@ -936,6 +936,35 @@ window.TBW_SCREEN = (() => {
     });
   }
 })();
+/* Services page photos (.zoom): the picture leans a few pixels toward the cursor while the CSS moves it in. On a
+   phone the first tap moves it in toward the finger; a second tap, or a tap anywhere else, puts it back. */
+(() => {
+  const frames = [...document.querySelectorAll(".zoom")];
+  if (!frames.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const lean = (el, e) => {
+    const r = el.getBoundingClientRect();
+    const at = (p, start, size) => (((p - start) / size - 0.5) * -0.07 * size).toFixed(1) + "px";
+    el.style.setProperty("--zx", at(e.clientX, r.left, r.width));
+    el.style.setProperty("--zy", at(e.clientY, r.top, r.height));
+  };
+  const back = (el) => {
+    el.classList.remove("is-in");
+    el.style.removeProperty("--zx");
+    el.style.removeProperty("--zy");
+  };
+  frames.forEach((el) => {
+    el.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") lean(el, e); });
+    el.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") back(el); });
+  });
+  /* pointerup, not click: a scroll cancels it, so only a real tap counts */
+  document.addEventListener("pointerup", (e) => {
+    if (e.pointerType === "mouse") return;
+    const el = e.target.closest && e.target.closest(".zoom"), was = el && el.classList.contains("is-in");
+    frames.forEach((f) => { if (f.classList.contains("is-in")) back(f); });
+    if (el && !was) { lean(el, e); el.classList.add("is-in"); }
+  });
+})();
+
 /* tbw-meta-pixel:begin hooks */
 /* Meta pixel events, added by meta-pixel/apply_pixel.py (it can take this block out again).
    Event names only: "Contact" when a phone number is tapped, "Lead" when the water report or the
